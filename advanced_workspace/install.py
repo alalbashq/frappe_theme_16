@@ -36,6 +36,7 @@ def after_install():
 	ensure_basics()
 	access.apply_all()
 	apply_form_layouts()
+	seed_app_modules()
 
 
 def before_migrate():
@@ -48,6 +49,7 @@ def after_migrate():
 		access.apply_module(name)
 	ensure_basics()
 	apply_form_layouts()
+	seed_app_modules()
 
 
 # ---------------------------------------------------------------------- form layouts
@@ -335,61 +337,125 @@ def seed_modules():
 	for index, module in enumerate(catalog.MODULES):
 		if frappe.db.exists(access.MODULE_DT, module["key"]):
 			continue
-		# only what this site has: without HRMS, say, there is no HR module to show
-		items = [item for item in ([module["link"]] if module.get("link") else module.get("items", [])) if on_site(item)]
-		if not items:
-			continue
-		role = module.get("role") or module.get("role_of")
-		user_role, manager_role = f"Workspace {role} User", f"Workspace {role} Manager"
-		access.ensure_role(user_role)
-		access.ensure_role(manager_role)
-		doc = frappe.new_doc(access.MODULE_DT)
-		doc.update(
+		create_module(module, (index + 1) * 10, catalog.STANDARD_ROLES.get(module["key"], []))
+
+
+def create_module(module, sequence, view_roles=()):
+	"""A module of the menu from its definition (the catalog's shape). Returns its name, or None when the site has
+	none of its items (without HRMS, say, there is no HR module to show)."""
+	items = [item for item in ([module["link"]] if module.get("link") else module.get("items", [])) if on_site(item)]
+	if not items:
+		return None
+	role = module.get("role") or module.get("role_of")
+	user_role, manager_role = f"Workspace {role} User", f"Workspace {role} Manager"
+	access.ensure_role(user_role)
+	access.ensure_role(manager_role)
+	doc = frappe.new_doc(access.MODULE_DT)
+	doc.update(
+		{
+			"module_key": module["key"],
+			"label": module["label"],
+			"icon": module["icon"],
+			"sequence": sequence,
+			"enabled": 1,
+			"read_only": 1 if module.get("read_only_items") else 0,
+			"direct_link": 1 if module.get("link") else 0,
+			"linked_doctypes": "\n".join(module.get("read", [])),
+		}
+	)
+	doc.append("roles", {"role": user_role, "access": "User"})
+	doc.append("roles", {"role": manager_role, "access": "Manager"})
+	for item in items:
+		doc.append(
+			"items",
 			{
-				"module_key": module["key"],
-				"label": module["label"],
-				"icon": module["icon"],
-				"sequence": (index + 1) * 10,
+				"label": item["l"],
+				"item_type": ITEM_TYPES[item["t"]],
+				"target": None if item["t"] == "url" else item["n"],
+				"url": item["n"] if item["t"] == "url" else None,
+				"doc_view": "Tree" if item["t"] == "tree" else None,
 				"enabled": 1,
-				"read_only": 1 if module.get("read_only_items") else 0,
-				"direct_link": 1 if module.get("link") else 0,
-				"linked_doctypes": "\n".join(module.get("read", [])),
-			}
+			},
 		)
-		doc.append("roles", {"role": user_role, "access": "User"})
-		doc.append("roles", {"role": manager_role, "access": "Manager"})
-		for item in items:
-			doc.append(
-				"items",
-				{
-					"label": item["l"],
-					"item_type": ITEM_TYPES[item["t"]],
-					"target": None if item["t"] == "url" else item["n"],
-					"url": item["n"] if item["t"] == "url" else None,
-					"doc_view": "Tree" if item["t"] == "tree" else None,
-					"enabled": 1,
-				},
+	for stat in module.get("kpis", []):
+		if stat.get("dt") and not frappe.db.exists("DocType", stat["dt"]):
+			continue
+		doc.append(
+			"stats",
+			{
+				"label": stat["l"],
+				"stat_type": STAT_TYPES[stat["k"]],
+				"document": stat.get("dt"),
+				"sum_field": stat.get("f"),
+				"date_field": stat.get("d"),
+				"filters": json.dumps(stat.get("w") or {}),
+				"ledger_root": stat.get("root"),
+			},
+		)
+	for name in view_roles:
+		if frappe.db.exists("Role", name):
+			doc.append("roles", {"role": name, "access": "View Only"})
+	doc.flags.seeding = True
+	doc.insert(ignore_permissions=True)
+	return doc.name
+
+
+# ---------------------------------------------------------------------- other apps' modules
+
+
+def app_modules():
+	"""The modules other apps give the menu: each method of the `advanced_workspace_modules` hook returns a list of
+	definitions in the catalog's shape, plus "view_roles" (the roles that see the module with the rights they
+	already have) and "sequence". An app whose definitions cannot be read is logged and left out."""
+	modules = []
+	for method in frappe.get_hooks("advanced_workspace_modules") or []:
+		try:
+			definitions = frappe.get_attr(method)()
+		except Exception:
+			frappe.log_error(title=f"Advanced Workspace: the modules of {method} not read")
+			continue
+		for module in definitions or []:
+			if isinstance(module, dict) and module.get("key") and module.get("label") and (module.get("role") or module.get("role_of")):
+				modules.append(module)
+	return modules
+
+
+def seed_app_modules(modules=None):
+	"""Each app module the site does not have yet goes into the menu, with its roles' rights, once.
+
+	Never in the way of an install or a migrate: a module that fails (a definition that does not fit, a role or a
+	permission Frappe refuses) is undone, logged, and tried again on the next migrate; the others go on. A module
+	the site has is never written over (what it changed in the menu's editor stays), and one it deleted is not
+	brought back: it is marked as given once it is in the menu."""
+	if not frappe.db.table_exists(access.MODULE_DT):
+		return []
+	given = []
+	for module in modules if modules is not None else app_modules():
+		key = f"advanced_workspace_app_module:{module['key']}"
+		if frappe.db.get_global(key):
+			continue
+		if frappe.db.exists(access.MODULE_DT, module["key"]):
+			frappe.db.set_global(key, 1)
+			continue
+		savepoint = f"aw_app_module_{hashlib.sha1(module['key'].encode()).hexdigest()[:12]}"
+		frappe.db.savepoint(savepoint)
+		try:
+			sequence = module.get("sequence") or (
+				(frappe.db.sql(f"select max(sequence) from `tab{access.MODULE_DT}`")[0][0] or 0) + 10
 			)
-		for stat in module.get("kpis", []):
-			if stat.get("dt") and not frappe.db.exists("DocType", stat["dt"]):
+			name = create_module(module, sequence, module.get("view_roles") or [])
+			if not name:
+				# none of its items on the site yet (its app's DocTypes come later): next migrate
 				continue
-			doc.append(
-				"stats",
-				{
-					"label": stat["l"],
-					"stat_type": STAT_TYPES[stat["k"]],
-					"document": stat.get("dt"),
-					"sum_field": stat.get("f"),
-					"date_field": stat.get("d"),
-					"filters": json.dumps(stat.get("w") or {}),
-					"ledger_root": stat.get("root"),
-				},
-			)
-		for name in catalog.STANDARD_ROLES.get(module["key"], []):
-			if frappe.db.exists("Role", name):
-				doc.append("roles", {"role": name, "access": "View Only"})
-		doc.flags.seeding = True
-		doc.insert(ignore_permissions=True)
+			access.apply_module(name)
+		except Exception:
+			frappe.db.rollback(save_point=savepoint)
+			frappe.log_error(title=f"Advanced Workspace: module {module['key']} not added")
+			continue
+		frappe.db.set_global(key, 1)
+		given.append(name)
+	frappe.db.commit()
+	return given
 
 
 # What waits on the module home (unpaid invoices by due date) is a few hundred rows out
