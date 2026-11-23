@@ -91,7 +91,9 @@ def has_item_icons():
 
 
 def item_fields():
-	return ITEM_FIELDS + (("icon",) if has_item_icons() else ())
+	# rights, like the icon, once the site is migrated
+	rights = ("rights",) if frappe.get_meta(ITEM_DT).has_field("rights") else ()
+	return ITEM_FIELDS + (("icon",) if has_item_icons() else ()) + rights
 
 
 def load_modules():
@@ -249,7 +251,13 @@ def save_menu(menu, removed=None):
 				if item["row"] in rows:
 					kept = {field: rows[item["row"]].get(field) for field in fields}
 					if item.get("changes"):
-						kept = new_item(item["changes"])
+						# the editor does not set an item's rights: they stay while it opens the same document
+						fresh_item = new_item(item["changes"])
+						if "rights" in kept and (fresh_item.get("item_type"), fresh_item.get("target")) == (
+							kept.get("item_type"), kept.get("target")
+						):
+							fresh_item["rights"] = kept["rights"]
+						kept = fresh_item
 					items.append(dict(kept, enabled=0 if item.get("hidden") else 1))
 			else:
 				items.append(dict(new_item(item), enabled=0 if item.get("hidden") else 1))

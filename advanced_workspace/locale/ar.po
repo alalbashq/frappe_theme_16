@@ -2025,3 +2025,23 @@ msgstr "الأيقونة"
 msgctxt "Advanced Workspace Item"
 msgid "Left empty, the item shows the icon of what it opens."
 msgstr "إذا تُركت فارغة، يظهر العنصر بأيقونة ما يفتحه."
+
+msgctxt "Advanced Workspace Item"
+msgid "Rights"
+msgstr "الصلاحيات"
+
+msgctxt "Advanced Workspace Item"
+msgid "Edit"
+msgstr "تعديل"
+
+msgctxt "Advanced Workspace Item"
+msgid "Edit and Submit"
+msgstr "تعديل واعتماد"
+
+msgctxt "Advanced Workspace Item"
+msgid "Manager Edits"
+msgstr "المدير يعدّل"
+
+msgctxt "Advanced Workspace Item"
+msgid "What the module's roles may do with this document. Left empty: its User role edits and its Manager does everything. Edit: both edit. Edit and Submit: both edit and submit. Manager Edits: its User role reads, its Manager edits."
+msgstr "ما يستطيعه دورا الوحدة في هذا المستند. فارغ: دور المستخدم يعدّل والمدير له كل الصلاحيات. تعديل: الاثنان يعدّلان. تعديل واعتماد: الاثنان يعدّلان ويعتمدان. المدير يعدّل: دور المستخدم يقرأ فقط والمدير يعدّل وينشئ."

@@ -20,9 +20,18 @@ PERM_FIELDS = [
 ]
 READ = {"read": 1, "print": 1, "report": 1}
 USER = {"read": 1, "write": 1, "create": 1, "print": 1, "email": 1, "report": 1, "export": 1}
+SUBMIT = dict(USER, submit=1)
 MANAGER = {
 	"read": 1, "write": 1, "create": 1, "delete": 1, "submit": 1, "cancel": 1, "amend": 1, "print": 1,
 	"email": 1, "report": 1, "export": 1, "share": 1,
+}
+# An item's Rights: what the module's User and Manager roles get on its document. Left empty, the
+# User edits and the Manager does everything.
+RIGHTS = {
+	"": (USER, MANAGER),
+	"Edit": (USER, USER),
+	"Edit and Submit": (SUBMIT, SUBMIT),
+	"Manager Edits": (READ, USER),
 }
 
 
@@ -77,7 +86,8 @@ def apply_module(name):
 	for role in roles:
 		ensure_role(role)
 	common = (frappe.db.get_single_value(SETTINGS_DT, "common_doctypes") or "").split("\n")
-	items = frappe.get_all(ITEM_DT, filters={"parent": name, "parenttype": MODULE_DT}, fields=["item_type", "target"])
+	fields = ["item_type", "target", *(["rights"] if frappe.get_meta(ITEM_DT).has_field("rights") else [])]
+	items = frappe.get_all(ITEM_DT, filters={"parent": name, "parenttype": MODULE_DT}, fields=fields)
 	for item in items:
 		if not item.target or item.item_type == "URL":
 			continue
@@ -86,8 +96,9 @@ def apply_module(name):
 		elif item.item_type == "Page":
 			allow_page(item.target, roles)
 		else:
+			user, manager = RIGHTS.get(item.get("rights") or "", RIGHTS[""])
 			for role, level in levels.items():
-				grant(item.target, role, READ if module.read_only else MANAGER if level == "Manager" else USER)
+				grant(item.target, role, READ if module.read_only else manager if level == "Manager" else user)
 	for doctype in (module.linked_doctypes or "").split("\n") + common:
 		if doctype.strip():
 			for role in roles:

@@ -374,6 +374,7 @@ def create_module(module, sequence, view_roles=()):
 				"target": None if item["t"] == "url" else item["n"],
 				"url": item["n"] if item["t"] == "url" else None,
 				"doc_view": "Tree" if item["t"] == "tree" else None,
+				"rights": item.get("r") if item["t"] in ("dt", "tree") else None,
 				"enabled": 1,
 			},
 		)
