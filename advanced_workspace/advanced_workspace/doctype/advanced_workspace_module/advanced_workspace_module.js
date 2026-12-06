@@ -55,8 +55,13 @@
 		const keep = (options, current) =>
 			current && !options.some((o) => o.value === current) ? [...options, { value: current, label: current }] : options;
 		const sums = [{ value: "", label: "" }, ...fields.filter((df) => NUMBERS.includes(df.fieldtype)).map(choice)];
+		// empty: the document's own date, chosen as the server does (Figures.date_field), and named
+		const auto = ["posting_date", "transaction_date", "date"]
+			.map((name) => fields.find((df) => df.fieldname === name && DATES.includes(df.fieldtype)))
+			.find(Boolean);
+		const automatic = auto ? __(auto.label, null, row.document) : __("Created On");
 		const dates = [
-			{ value: "", label: "" },
+			{ value: "", label: meta ? `${__("Automatic", null, "Advanced Workspace")}: ${automatic}` : "" },
 			...fields.filter((df) => DATES.includes(df.fieldtype)).map(choice),
 			{ value: "creation", label: `${__("Created On")} (creation)` },
 		];

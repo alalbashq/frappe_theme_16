@@ -1686,6 +1686,9 @@ msgctxt "Advanced Workspace"
 msgid "The dates work once the server restarts."
 msgstr "تعمل التواريخ بعد إعادة تشغيل الخادم."
 
+msgid "The figure follows the period chosen on the module's page by this date. Automatic: the document's posting or transaction date, or the day it was made."
+msgstr "يتبع الرقم الفترة المختارة في صفحة الوحدة حسب هذا التاريخ. تلقائي: تاريخ ترحيل المستند أو تاريخ معاملته، أو يوم إنشائه."
+
 msgctxt "Advanced Workspace"
 msgid "The menu is saved."
 msgstr "تم حفظ القائمة."

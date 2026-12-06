@@ -575,6 +575,7 @@ class Figures:
 			f"""select account, {y_of}, {m_of}, sum(credit - debit)
 			from `tabGL Entry`{hint}
 			where company = %s and is_cancelled = 0 and posting_date between %s and %s
+				and voucher_type != 'Period Closing Voucher'
 			group by account, {y_of}, {m_of}""",
 			(self.company, first, str(self.period.end)),
 		):
@@ -596,16 +597,27 @@ class Figures:
 	def gl_between(self, root, start, end):
 		"""Income, expense or their difference between two days: the cards cover whole days,
 		which the monthly sums cannot."""
-		roots = self.ledger()["roots"]
-		totals = {"Income": 0, "Expense": 0}
-		for account, value in frappe.db.sql(
-			"""select account, sum(credit - debit) from `tabGL Entry`
-			where company = %s and is_cancelled = 0 and posting_date between %s and %s
-			group by account""",
-			(self.company, str(start), str(end)),
-		):
-			if roots.get(account) in totals:
-				totals[roots[account]] += flt(value)
+		key = (str(start), str(end))
+		self._between = getattr(self, "_between", {})
+		if key not in self._between:
+			# one read for every card of the period, through the index the monthly sums use: a read
+			# per card without it took minutes on a large ledger. A year's closing entry moves its
+			# income and expense to equity; left in, a closed period shows nothing (ERPNext's Profit
+			# and Loss leaves it out too).
+			roots = self.ledger()["roots"]
+			hint = "" if frappe.db.db_type == "sqlite" else " force index (posting_date_company_index)"
+			totals = {"Income": 0, "Expense": 0}
+			for account, value in frappe.db.sql(
+				f"""select account, sum(credit - debit) from `tabGL Entry`{hint}
+				where company = %s and is_cancelled = 0 and posting_date between %s and %s
+					and voucher_type != 'Period Closing Voucher'
+				group by account""",
+				key and (self.company, *key),
+			):
+				if roots.get(account) in totals:
+					totals[roots[account]] += flt(value)
+			self._between[key] = totals
+		totals = self._between[key]
 		income, expense = totals["Income"], -totals["Expense"]
 		return {"Income": income, "Expense": expense}.get(root, income - expense)
 
