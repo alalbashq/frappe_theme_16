@@ -113,6 +113,20 @@ function pageStyle() {
   body > .frappe-menu { z-index: 1030 !important; }
   body > .dropdown-notifications { position: fixed; top: 42px; bottom: 0; left: 0; z-index: 1030; width: 360px; max-width: 100vw; }
   body > .dropdown-notifications .notifications-list { position: absolute; inset: 0; width: 100% !important; min-width: 0 !important; height: 100% !important; min-height: 0; }
+  /* the period and company fields of a module home: Frappe's own, shown in the frame's bar */
+  #advanced-workspace-host > .aw-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  #advanced-workspace-host > .aw-filters .frappe-control { margin: 0; }
+  #advanced-workspace-host > .aw-filters .form-group { margin: 0; }
+  #advanced-workspace-host > .aw-filters :is(.control-label, .help-box) { display: none; }
+  #advanced-workspace-host > .aw-filters .form-control { height: 28px; min-height: 28px; font-size: var(--text-sm, 12.5px); }
+  #advanced-workspace-host > .aw-filters .aw-filter-preset { width: 150px; }
+  #advanced-workspace-host > .aw-filters :is(.aw-filter-from, .aw-filter-to) { width: 128px; }
+  #advanced-workspace-host > .aw-filters .aw-filter-company { width: 190px; }
+  @media (max-width: 640px) {
+    #advanced-workspace-host > .aw-filters { width: 100%; }
+    #advanced-workspace-host > .aw-filters > .aw-filter { flex: 1 1 calc(50% - 4px); width: auto; }
+    #advanced-workspace-host > .aw-filters .form-control { height: 36px; font-size: 16px; }
+  }
   body.aw-framed .main-section { position: fixed !important; inset: 42px var(--aw-side) 0 0; width: auto !important; height: auto !important; }
   html[dir="ltr"] body.aw-framed .main-section { inset: 42px 0 0 var(--aw-side); }
   body.aw-framed.aw-no-side .main-section { inset: 42px var(--aw-rail) 0 0; }
@@ -309,19 +323,119 @@ function run(scope) {
 		}
 		return { preset, from: range[0], to: range[1] };
 	})();
-	// A server not yet restarted ignores the dates and sends the year to date: the picker says so
+	// A server not yet restarted ignores the dates and sends the year to date: the fields say so
 	// rather than show dates the figures do not follow.
 	function periodSupported(yes) {
-		const tools = one(".aw-bar-tools");
-		if (!tools || yes) return;
-		tools.querySelectorAll("[data-preset], [data-from], [data-to]").forEach((el) => {
-			el.disabled = true;
-		});
+		if (!filters || yes) return;
 		const [from, to] = presetRange("ytd");
-		one("[data-preset]").value = "ytd";
-		one("[data-from]").value = from;
-		one("[data-to]").value = to;
-		tools.title = t("The dates work once the server restarts.");
+		quietly(() =>
+			Promise.all([filters.preset.set_value("ytd"), filters.from.set_value(from), filters.to.set_value(to)])
+		);
+		["preset", "from", "to"].forEach((name) => {
+			filters[name].$input.prop("disabled", true).attr("title", t("The dates work once the server restarts."));
+		});
+	}
+
+	// The period and company are Frappe's own fields (Select, Date with Frappe's date picker, Link):
+	// made once in the page, outside the frame's shadow root so Frappe's styles and pickers reach
+	// them, and shown in the bar through a slot. `quietly` sets them without a reload each time.
+	let filters = null;
+	let setting = 0;
+	// Frappe sets a field's value and runs its onchange a moment later: the guard holds until then
+	const quietly = (fn) => {
+		setting += 1;
+		Promise.resolve()
+			.then(fn)
+			.catch(() => {})
+			.finally(() => setTimeout(() => (setting -= 1), 0));
+	};
+	function makeFilters() {
+		if (filters) return filters;
+		const box = document.createElement("div");
+		box.slot = "aw-filters";
+		box.className = "aw-filters";
+		scope.host.appendChild(box);
+		const field = (df, value) => {
+			const cell = document.createElement("div");
+			cell.className = `aw-filter aw-filter-${df.fieldname}`;
+			box.appendChild(cell);
+			const control = frappe.ui.form.make_control({
+				parent: cell,
+				df: { ...df, label: t(df.label), placeholder: t(df.label) },
+				render_input: true,
+			});
+			control.refresh();
+			quietly(() => control.set_value(value));
+			return control;
+		};
+		filters = {
+			preset: field(
+				{
+					fieldtype: "Select",
+					fieldname: "preset",
+					label: "Period",
+					options: PRESETS.map((value) => ({ value, label: t(PRESET_WORDS[value]) })),
+					onchange: () => !setting && onFilter("preset"),
+				},
+				period.preset
+			),
+			from: field({ fieldtype: "Date", fieldname: "from", label: "From", onchange: () => !setting && onFilter("from") }, period.from),
+			to: field({ fieldtype: "Date", fieldname: "to", label: "To", onchange: () => !setting && onFilter("to") }, period.to),
+		};
+		if (home.companies.length > 1) {
+			filters.company = field(
+				{
+					fieldtype: "Link",
+					fieldname: "company",
+					label: "Company",
+					options: "Company",
+					onchange: () => !setting && onFilter("company"),
+				},
+				company || home.companies[0]
+			);
+		}
+		return filters;
+	}
+
+	function onFilter(kind) {
+		if (!current) return;
+		if (kind === "company") {
+			const value = filters.company.get_value();
+			if (!value || value === company) return;
+			company = value;
+			localStorage.setItem("advanced_workspace_company", company);
+			return show(current);
+		}
+		if (kind === "preset") {
+			const preset = filters.preset.get_value();
+			if (!preset || preset === period.preset) return;
+			if (preset === "custom") {
+				setPeriod("custom", period.from, period.to);
+				filters.from.$input.trigger("focus");
+				return;
+			}
+			setPeriod(preset);
+			quietly(() => Promise.all([filters.from.set_value(period.from), filters.to.set_value(period.to)]));
+			return show(current);
+		}
+		// dates take effect once both make a period; a from past the to takes the to along
+		// (and the other way round), rather than the two swapping places unseen
+		let from = filters.from.get_value();
+		let to = filters.to.get_value();
+		if (!from || !to || (from === period.from && to === period.to)) return;
+		if (from > to) {
+			if (kind === "from") to = from;
+			else from = to;
+		}
+		setPeriod("custom", from, to);
+		quietly(() =>
+			Promise.all([
+				filters.preset.set_value("custom"),
+				filters.from.set_value(period.from),
+				filters.to.set_value(period.to),
+			])
+		);
+		show(current);
 	}
 
 	function setPeriod(preset, from, to) {
@@ -501,14 +615,7 @@ function run(scope) {
 		// documents get a cell each; trees, pages, reports and links sit in the side list
 		const docs = items.filter(([item]) => item.t === "dt");
 		const more = items.filter(([item]) => item.t !== "dt");
-		const options = home.companies.map((c) => `<option>${esc(c)}</option>`).join("");
-		const presets = PRESETS.map((p) => `<option value="${p}">${t(PRESET_WORDS[p])}</option>`).join("");
-		const tools = `<span class="aw-bar-tools">
-      <select data-preset aria-label="${t("Period")}">${presets}</select>
-      <span class="aw-dates"><label><span>${t("From")}</span><input type="date" data-from value="${period.from}" max="${period.to}"></label>
-      <label><span>${t("To")}</span><input type="date" data-to value="${period.to}" min="${period.from}"></label></span>${
-			home.companies.length > 1 ? `<select data-company aria-label="${t("Company")}">${options}</select>` : ""
-		}<button data-refresh title="${t("Refresh")}" aria-label="${t("Refresh")}"><svg viewBox="0 0 24 24">${
+		const tools = `<span class="aw-bar-tools"><slot name="aw-filters"></slot><button data-refresh title="${t("Refresh")}" aria-label="${t("Refresh")}"><svg viewBox="0 0 24 24">${
 			ICONS.refresh
 		}</svg></button></span>`;
 		// Cells of the final size, so nothing moves when the figures land.
@@ -566,33 +673,7 @@ function run(scope) {
     </section>`
 			: ""
 	}`;
-		const select = one("[data-company]");
-		if (select && company) select.value = company;
-		select?.addEventListener("change", (event) => {
-			company = event.target.value;
-			localStorage.setItem("advanced_workspace_company", company);
-			show(mod);
-		});
-		one("[data-preset]").value = period.preset;
-		one("[data-preset]").addEventListener("change", (event) => {
-			if (event.target.value === "custom") {
-				setPeriod("custom", period.from, period.to);
-				one("[data-from]").focus();
-				return;
-			}
-			setPeriod(event.target.value);
-			show(mod);
-		});
-		// typed dates take effect once both make a period: the from never after the to
-		const onDate = () => {
-			const from = one("[data-from]").value;
-			const to = one("[data-to]").value;
-			if (!from || !to) return;
-			setPeriod("custom", from, to);
-			show(mod);
-		};
-		one("[data-from]").addEventListener("change", onDate);
-		one("[data-to]").addEventListener("change", onDate);
+		makeFilters();
 		one("[data-refresh]").addEventListener("click", () => show(mod, true));
 		all("[data-link]").forEach((el) => el.addEventListener("click", () => open(mod.items[el.dataset.link])));
 	}
@@ -647,8 +728,9 @@ function run(scope) {
 	}
 
 	function paintKpis(mod, data) {
-		const select = one("[data-company]");
-		if (select && data.company) select.value = data.company;
+		if (filters?.company && data.company && filters.company.get_value() !== data.company) {
+			quietly(() => filters.company.set_value(data.company));
+		}
 		const box = one("[data-figs]");
 		if (!box) return;
 		const cards = data.kpis || [];
@@ -680,8 +762,9 @@ function run(scope) {
 	};
 
 	function queueRoute(row) {
-		if (row.k === "draft") return frappe.set_route("List", row.dt, { docstatus: 0 });
+		if (row.k === "draft") return frappe.set_route("List", row.dt, { ...(row.f || {}), docstatus: 0 });
 		frappe.route_options = {
+			...(row.f || {}),
 			docstatus: 1,
 			outstanding_amount: [">", 0],
 			due_date: row.k === "late" ? ["<", row.today] : ["between", [row.today, row.week]],

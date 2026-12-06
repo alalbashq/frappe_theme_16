@@ -524,6 +524,22 @@ class Figures:
 		self.period = period or Period()
 		self._ledger = None
 
+	DATE_FIELDS = ("posting_date", "transaction_date", "date")
+
+	def date_field(self, doctype):
+		"""The day a document belongs to, as Frappe's Dashboard Chart has its `based_on`: a card's own
+		date when it names one, otherwise its document's posting or transaction date, otherwise the
+		day it was made. So the period applies to every card, not only those that name a date."""
+		meta = frappe.get_meta(doctype)
+		for field in self.DATE_FIELDS:
+			df = meta.get_field(field)
+			if df and df.fieldtype in ("Date", "Datetime"):
+				return field
+		return "creation"
+
+	def dated(self, spec):
+		return spec if spec.get("d") else {**spec, "d": self.date_field(spec["dt"])}
+
 	def measure(self, spec, start, end):
 		doctype = spec["dt"]
 		filters = conditions(spec)
@@ -635,9 +651,8 @@ class Figures:
 			return card(spec, value, money, series[-1], series[-2], route, series)
 		if not can_read(spec["dt"]):
 			return None
+		spec = self.dated(spec)
 		route = ["List", spec["dt"], self.list_filters(spec, start, end)]
-		if not spec.get("d"):
-			return card(spec, self.measure(spec, None, None), money, None, None, route)
 		by_month = self.monthly(spec, months[0], period.end)
 		series = [by_month.get(month, 0) for month in months]
 		value = self.measure(spec, start, end)
@@ -703,12 +718,12 @@ class Figures:
 		return seen
 
 	def documents(self, module):
-		"""Per document: how many were made in the period and in the one of the same length before
+		"""Per document: how many belong to the period (by its date, see date_field) and in the one of the same length before
 		it, drafts waiting, and whether this user may make one. Every module has these."""
 		period = self.period
 		out = {}
 		for doctype in self.doctypes(module):
-			made = {"dt": doctype, "d": "creation", "w": {}}
+			made = {"dt": doctype, "d": self.date_field(doctype), "w": {}}
 			row = {
 				"cur": int(self.measure(made, period.start, period.end)),
 				"prev": int(self.measure(made, period.before_start, period.before_end)),
@@ -716,25 +731,31 @@ class Figures:
 				"new": 1 if frappe.has_permission(doctype, "create") else 0,
 			}
 			if frappe.get_meta(doctype).is_submittable:
-				row["drafts"] = int(self.measure({"dt": doctype, "w": {"docstatus": 0}}, None, None))
+				row["drafts"] = int(self.measure({**made, "w": {"docstatus": 0}}, period.start, period.end))
 			out[doctype] = row
 		return out
 
 	def queue(self, module, docs):
-		"""What waits for someone: invoices past their due date, those due within a
-		week, and drafts awaiting approval."""
+		"""What waits for someone among the period's documents: invoices past their due date, those
+		due within a week, and drafts awaiting approval."""
 		today = nowdate()
 		week = add_days(today, 7)
 		late, soon, drafts = [], [], []
 		for doctype in self.doctypes(module):
 			meta = frappe.get_meta(doctype)
+			day = self.date_field(doctype)
+			# the list behind a note shows the same documents: the period's
+			within = {day: ["Between", [str(self.period.start), str(self.period.end)]]}
+			if self.company and meta.has_field("company"):
+				within["company"] = self.company
 			if docs.get(doctype, {}).get("drafts"):
-				drafts.append({"k": "draft", "dt": doctype, "c": docs[doctype]["drafts"]})
+				drafts.append({"k": "draft", "dt": doctype, "c": docs[doctype]["drafts"], "f": within})
 			if not (meta.is_submittable and meta.has_field("outstanding_amount") and meta.has_field("due_date")):
 				continue
 			base = {"docstatus": 1, "outstanding_amount": [">", 0]}
 			if self.company and meta.has_field("company"):
 				base["company"] = self.company
+			base[day] = ["between", list(self.period.bounds(doctype, day))]
 			for bucket, kind, due in ((late, "late", ["<", today]), (soon, "soon", ["between", [today, week]])):
 				row = frappe.get_list(
 					doctype,
@@ -742,7 +763,7 @@ class Figures:
 					fields=[{"COUNT": "name", "as": "c"}, {"SUM": "outstanding_amount", "as": "v"}],
 				)
 				if row and row[0].c:
-					bucket.append({"k": kind, "dt": doctype, "c": int(row[0].c), "v": flt(row[0].v), "today": today, "week": week})
+					bucket.append({"k": kind, "dt": doctype, "c": int(row[0].c), "v": flt(row[0].v), "today": today, "week": week, "f": within})
 		return late + soon + drafts
 
 	def recent(self, module, limit=10):

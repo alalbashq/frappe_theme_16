@@ -186,13 +186,10 @@ export const CSS = `
 .aw .aw-bar-tools button { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid var(--aw-line, #dde4e2); border-radius: 6px; background: var(--aw-panel, #fff); color: var(--aw-text, #4f5c66); }
 .aw .aw-bar-tools button:hover { border-color: var(--aw-line-strong, #9fcfc4); color: var(--aw-brand, #005751); }
 .aw-bar svg { width: 15px; height: 15px; }
-.aw-dates { display: flex; align-items: center; gap: 6px; }
-.aw-dates label { display: flex; align-items: center; gap: 4px; margin: 0; color: var(--aw-muted, #7b8891); font-size: 12px; font-weight: 400; }
-.aw-bar input[type="date"] { height: 28px; padding: 0 6px; border: 1px solid var(--aw-line, #dde4e2); border-radius: 6px; font: inherit; font-size: 12.5px; background: var(--aw-panel, #fff); color: var(--aw-ink, #14201f); color-scheme: inherit; }
-.aw-bar :is(select, input):focus-visible { outline: 2px solid var(--aw-brand, #005751); outline-offset: 1px; }
 .aw-bar { flex-wrap: wrap; row-gap: 8px; }
 .aw-bar-tools { flex-wrap: wrap; justify-content: flex-end; }
-@media (max-width: 640px) { .aw-bar-tools { width: 100%; justify-content: flex-start; } .aw-dates { flex: 1 1 100%; } .aw-dates label { flex: 1; } .aw-bar input[type="date"] { flex: 1; min-width: 0; height: 36px; font-size: 16px; } .aw-bar select { height: 36px; } }
+.aw-bar-tools slot { display: contents; }
+@media (max-width: 640px) { .aw-bar-tools { width: 100%; justify-content: flex-start; } }
 
 /* figures: one panel of hairline cells; the module's first figure leads */
 .aw-figs { display: grid; grid-template-columns: minmax(260px, 1.25fr) repeat(var(--cols, 3), minmax(0, 1fr)); gap: 1px; margin-bottom: 14px; background: var(--aw-line, #e3e9e7); border: 1px solid var(--aw-line, #e3e9e7); border-radius: 8px; overflow: hidden; }
