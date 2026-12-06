@@ -122,6 +122,7 @@ function pageStyle() {
   #advanced-workspace-host > .aw-filters .aw-filter-preset { width: 150px; }
   #advanced-workspace-host > .aw-filters :is(.aw-filter-from, .aw-filter-to) { width: 128px; }
   #advanced-workspace-host > .aw-filters .aw-filter-company { width: 190px; }
+  #advanced-workspace-host > .aw-filters .aw-filters-note { color: var(--text-muted); font-size: var(--text-xs, 11.5px); }
   @media (max-width: 640px) {
     #advanced-workspace-host > .aw-filters { width: 100%; }
     #advanced-workspace-host > .aw-filters > .aw-filter { flex: 1 1 calc(50% - 4px); width: auto; }
@@ -325,7 +326,9 @@ function run(scope) {
 	})();
 	// A server not yet restarted ignores the dates and sends the year to date: the fields say so
 	// rather than show dates the figures do not follow.
+	let periodOn = true;
 	function periodSupported(yes) {
+		periodOn = yes;
 		if (!filters || yes) return;
 		const [from, to] = presetRange("ytd");
 		quietly(() =>
@@ -334,6 +337,13 @@ function run(scope) {
 		["preset", "from", "to"].forEach((name) => {
 			filters[name].$input.prop("disabled", true).attr("title", t("The dates work once the server restarts."));
 		});
+		// said where it is seen, not only in a tooltip: locked fields read as broken otherwise
+		if (!filters.note) {
+			filters.note = document.createElement("small");
+			filters.note.className = "aw-filters-note";
+			filters.note.textContent = t("The dates work once the server restarts.");
+			filters.preset.$wrapper.closest(".aw-filters")[0].prepend(filters.note);
+		}
 	}
 
 	// The period and company are Frappe's own fields (Select, Date with Frappe's date picker, Link):
@@ -707,7 +717,7 @@ function run(scope) {
 				: `<span class="aw-delta${card.delta < 0 ? " down" : ""}"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>${Math.abs(
 						card.delta
 				  )}%</span>`;
-		const [lastName, beforeName] = monthNames();
+		const [lastName, beforeName] = periodOn ? monthNames() : [t("This month"), t("Last month")];
 		const compare = dated
 			? `<p class="aw-cmp"><span>${lastName} <b dir="ltr">${compact(card.cur)}</b></span><span>${beforeName} <b dir="ltr">${compact(card.prev || 0)}</b></span></p>`
 			: "";
@@ -789,10 +799,10 @@ function run(scope) {
 			if (figures) {
 				num.innerHTML =
 					figures.cur || figures.prev
-						? `<b dir="ltr">${figures.cur.toLocaleString("en-US")}</b><small>${t("In the period")} · ${t(
-								"The period before"
+						? `<b dir="ltr">${figures.cur.toLocaleString("en-US")}</b><small>${t(periodOn ? "In the period" : "This month")} · ${t(
+								periodOn ? "The period before" : "Last month"
 						  )} <span dir="ltr">${figures.prev.toLocaleString("en-US")}</span></small>`
-						: `<b class="aw-dash">0</b><small>${t("Nothing new in the period")}</small>`;
+						: `<b class="aw-dash">0</b><small>${t(periodOn ? "Nothing new in the period" : "Nothing new this month")}</small>`;
 				if (figures.new) {
 					cellEl.querySelector("[data-new-slot]").innerHTML = `<button class="aw-plus" data-new title="${t(
 						"New"
@@ -932,7 +942,9 @@ function run(scope) {
 		const saved = !fresh && cached(mod, part);
 		if (saved) return paint(mod, saved);
 		try {
-			const data = await api({ action: "module", key: mod.key, company, part, from_date: period.from, to_date: period.to });
+			const data = await api({
+				action: "module", key: mod.key, company, part, from_date: period.from, to_date: period.to, fresh: fresh ? 1 : 0,
+			});
 			try {
 				sessionStorage.setItem(cacheKey(mod, part), JSON.stringify({ at: Date.now(), data }));
 			} catch (error) {

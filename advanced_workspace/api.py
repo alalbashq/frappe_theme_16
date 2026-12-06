@@ -31,7 +31,7 @@ ITEM_TYPES = {"DocType": "dt", "Report": "rp", "Page": "page", "URL": "url"}
 
 
 @frappe.whitelist()
-def home(action=None, key=None, company=None, lang=None, part=None, from_date=None, to_date=None):
+def home(action=None, key=None, company=None, lang=None, part=None, from_date=None, to_date=None, fresh=None):
 	if frappe.session.user == "Guest" or frappe.get_cached_value("User", frappe.session.user, "user_type") != "System User":
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	if ADVANCED_ROLE not in frappe.get_roles():
@@ -50,7 +50,7 @@ def home(action=None, key=None, company=None, lang=None, part=None, from_date=No
 	if action == "language":
 		return set_language(lang)
 	if action == "module":
-		return module_figures(key, company, part, from_date, to_date)
+		return module_figures(key, company, part, from_date, to_date, fresh)
 	frappe.throw(_("Unknown action"))
 
 
@@ -493,7 +493,7 @@ class Period:
 		return {"from": str(self.start), "to": str(self.end)}
 
 
-def module_figures(key, company, part=None, from_date=None, to_date=None):
+def module_figures(key, company, part=None, from_date=None, to_date=None, fresh=None):
 	"""part="lists": the documents and recent activity, which come back at once;
 	part="kpis": the set statistics, which can take seconds on a large ledger. Both cover the
 	period chosen (from_date, to_date), the year to date by default."""
@@ -503,7 +503,7 @@ def module_figures(key, company, part=None, from_date=None, to_date=None):
 		frappe.throw(_("Unknown module"), frappe.PermissionError)
 	company = pick_company(company)
 	period = Period(from_date, to_date)
-	figures = Figures(company, period)
+	figures = Figures(company, period, fresh=bool(int(fresh or 0)))
 	out = {
 		"period": period.as_dict(),
 		"company": company,
@@ -519,10 +519,25 @@ def module_figures(key, company, part=None, from_date=None, to_date=None):
 
 
 class Figures:
-	def __init__(self, company, period=None):
+	# What the ledger sums come to is kept this long for each company and period: on a large ledger
+	# they take half a minute, and every visit to a module home asked again. Refresh reads afresh.
+	LEDGER_SECONDS = 600
+
+	def __init__(self, company, period=None, fresh=False):
 		self.company = company
 		self.period = period or Period()
+		self.fresh = fresh
 		self._ledger = None
+
+	def kept(self, name, make):
+		key = f"advanced_workspace:{name}:{self.company}"
+		if not self.fresh:
+			saved = frappe.cache.get_value(key)
+			if saved is not None:
+				return saved
+		value = make()
+		frappe.cache.set_value(key, value, expires_in_sec=self.LEDGER_SECONDS)
+		return value
 
 	DATE_FIELDS = ("posting_date", "transaction_date", "date")
 
@@ -558,6 +573,11 @@ class Figures:
 		# of rows, and a query per figure took over a minute.
 		if self._ledger is not None:
 			return self._ledger
+		first = f"{self.period.months[0][0]}-{self.period.months[0][1]:02d}-01"
+		self._ledger = self.kept(f"ledger:{first}:{self.period.end}", self.read_ledger)
+		return self._ledger
+
+	def read_ledger(self):
 		roots, cash = {}, []
 		for row in frappe.get_all(
 			"Account", filters={"company": self.company, "is_group": 0}, fields=["name", "root_type", "account_type"]
@@ -591,8 +611,8 @@ class Figures:
 					{"names": cash, "end": str(self.period.end)},
 				)[0][0]
 			)
-		self._ledger = {"months": months, "cash": balance, "roots": roots}
-		return self._ledger
+		# months as "year-month-root" keys: the cache keeps JSON, which has no tuple keys
+		return {"months": {f"{y}-{m}-{r}": v for (y, m, r), v in months.items()}, "cash": balance, "roots": roots}
 
 	def gl_between(self, root, start, end):
 		"""Income, expense or their difference between two days: the cards cover whole days,
@@ -600,33 +620,36 @@ class Figures:
 		key = (str(start), str(end))
 		self._between = getattr(self, "_between", {})
 		if key not in self._between:
-			# one read for every card of the period, through the index the monthly sums use: a read
-			# per card without it took minutes on a large ledger. A year's closing entry moves its
-			# income and expense to equity; left in, a closed period shows nothing (ERPNext's Profit
-			# and Loss leaves it out too).
-			roots = self.ledger()["roots"]
-			hint = "" if frappe.db.db_type == "sqlite" else " force index (posting_date_company_index)"
-			totals = {"Income": 0, "Expense": 0}
-			for account, value in frappe.db.sql(
-				f"""select account, sum(credit - debit) from `tabGL Entry`{hint}
-				where company = %s and is_cancelled = 0 and posting_date between %s and %s
-					and voucher_type != 'Period Closing Voucher'
-				group by account""",
-				key and (self.company, *key),
-			):
-				if roots.get(account) in totals:
-					totals[roots[account]] += flt(value)
-			self._between[key] = totals
+			self._between[key] = self.kept(f"between:{key[0]}:{key[1]}", lambda: self.read_between(*key))
 		totals = self._between[key]
 		income, expense = totals["Income"], -totals["Expense"]
 		return {"Income": income, "Expense": expense}.get(root, income - expense)
+
+	def read_between(self, start, end):
+		"""One read for every card of the period, through the index the monthly sums use: a read per
+		card without it took minutes on a large ledger. A year's closing entry moves its income and
+		expense to equity; left in, a closed period shows nothing (ERPNext's Profit and Loss leaves
+		it out too)."""
+		roots = self.ledger()["roots"]
+		hint = "" if frappe.db.db_type == "sqlite" else " force index (posting_date_company_index)"
+		totals = {"Income": 0, "Expense": 0}
+		for account, value in frappe.db.sql(
+			f"""select account, sum(credit - debit) from `tabGL Entry`{hint}
+			where company = %s and is_cancelled = 0 and posting_date between %s and %s
+				and voucher_type != 'Period Closing Voucher'
+			group by account""",
+			(self.company, start, end),
+		):
+			if roots.get(account) in totals:
+				totals[roots[account]] += flt(value)
+		return totals
 
 	def gl_value(self, root, periods):
 		if root == "Cash":
 			return self.ledger()["cash"]
 		months = self.ledger()["months"]
-		income = sum(months.get((y, m, "Income"), 0) for y, m in periods)
-		expense = -sum(months.get((y, m, "Expense"), 0) for y, m in periods)
+		income = sum(months.get(f"{y}-{m}-Income", 0) for y, m in periods)
+		expense = -sum(months.get(f"{y}-{m}-Expense", 0) for y, m in periods)
 		if root == "Income":
 			return income
 		if root == "Expense":
