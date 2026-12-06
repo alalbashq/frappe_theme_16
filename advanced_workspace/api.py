@@ -31,7 +31,7 @@ ITEM_TYPES = {"DocType": "dt", "Report": "rp", "Page": "page", "URL": "url"}
 
 
 @frappe.whitelist()
-def home(action=None, key=None, company=None, lang=None, part=None):
+def home(action=None, key=None, company=None, lang=None, part=None, from_date=None, to_date=None):
 	if frappe.session.user == "Guest" or frappe.get_cached_value("User", frappe.session.user, "user_type") != "System User":
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	if ADVANCED_ROLE not in frappe.get_roles():
@@ -50,7 +50,7 @@ def home(action=None, key=None, company=None, lang=None, part=None):
 	if action == "language":
 		return set_language(lang)
 	if action == "module":
-		return module_figures(key, company, part)
+		return module_figures(key, company, part, from_date, to_date)
 	frappe.throw(_("Unknown action"))
 
 
@@ -463,16 +463,49 @@ def pick_company(wanted):
 # ---------------------------------------------------------------------- figures
 
 
-def module_figures(key, company, part=None):
+class Period:
+	"""The dates the module's figures cover: from the start of the year to today unless the user
+	chose others. `before` is the period of the same length just ahead of it, to compare with."""
+
+	LONGEST = 3660  # days: ten years is the most one request reads
+
+	def __init__(self, from_date=None, to_date=None):
+		today = getdate(nowdate())
+		self.end = getdate(to_date) if to_date else today
+		self.start = getdate(from_date) if from_date else self.end.replace(month=1, day=1)
+		if self.start > self.end:
+			self.start, self.end = self.end, self.start
+		if (self.end - self.start).days > self.LONGEST:
+			frappe.throw(_("Choose a period of ten years or less."))
+		days = (self.end - self.start).days + 1
+		self.before_end = add_days(self.start, -1)
+		self.before_start = add_days(self.start, -days)
+		self.months = last_months(self.end)
+
+	def bounds(self, doctype, field, start=None, end=None):
+		"""The period for a field: whole days when the field holds a time too."""
+		start, end = str(start or self.start), str(end or self.end)
+		if field in ("creation", "modified") or frappe.get_meta(doctype).get_field(field) and frappe.get_meta(doctype).get_field(field).fieldtype == "Datetime":
+			return f"{start} 00:00:00", f"{end} 23:59:59.999999"
+		return start, end
+
+	def as_dict(self):
+		return {"from": str(self.start), "to": str(self.end)}
+
+
+def module_figures(key, company, part=None, from_date=None, to_date=None):
 	"""part="lists": the documents and recent activity, which come back at once;
-	part="kpis": the set statistics, which can take seconds on a large ledger."""
+	part="kpis": the set statistics, which can take seconds on a large ledger. Both cover the
+	period chosen (from_date, to_date), the year to date by default."""
 	roles = set(frappe.get_roles())
 	module = next((row for row in load_modules() if row["key"] == key), None)
 	if not module or not holds_module(module, roles):
 		frappe.throw(_("Unknown module"), frappe.PermissionError)
 	company = pick_company(company)
-	figures = Figures(company)
+	period = Period(from_date, to_date)
+	figures = Figures(company, period)
 	out = {
+		"period": period.as_dict(),
 		"company": company,
 		"currency": frappe.db.get_value("Company", company, "default_currency") if company else None,
 	}
@@ -486,8 +519,9 @@ def module_figures(key, company, part=None):
 
 
 class Figures:
-	def __init__(self, company):
+	def __init__(self, company, period=None):
 		self.company = company
+		self.period = period or Period()
 		self._ledger = None
 
 	def measure(self, spec, start, end):
@@ -496,7 +530,7 @@ class Figures:
 		if self.company and frappe.get_meta(doctype).has_field("company"):
 			filters.append([doctype, "company", "=", self.company])
 		if spec.get("d") and start:
-			filters.append([doctype, spec["d"], "between", [start, end]])
+			filters.append([doctype, spec["d"], "between", list(self.period.bounds(doctype, spec["d"], start, end))])
 		if spec.get("f"):
 			rows = frappe.get_list(doctype, filters=filters, fields=[{"SUM": spec["f"], "as": "v"}])
 		else:
@@ -515,7 +549,7 @@ class Figures:
 			roots[row.name] = row.root_type
 			if row.account_type in ("Bank", "Cash"):
 				cash.append(row.name)
-		year = getdate(nowdate()).year
+		first = f"{self.period.months[0][0]}-{self.period.months[0][1]:02d}-01"
 		months = {}
 		if frappe.db.db_type == "sqlite":
 			hint, y_of, m_of = "", "cast(strftime('%%Y', posting_date) as integer)", "cast(strftime('%%m', posting_date) as integer)"
@@ -526,7 +560,7 @@ class Figures:
 			from `tabGL Entry`{hint}
 			where company = %s and is_cancelled = 0 and posting_date between %s and %s
 			group by account, {y_of}, {m_of}""",
-			(self.company, f"{year - 1}-01-01", nowdate()),
+			(self.company, first, str(self.period.end)),
 		):
 			root = roots.get(account)
 			if root in ("Income", "Expense"):
@@ -535,12 +569,29 @@ class Figures:
 		if cash:
 			balance = flt(
 				frappe.db.sql(
-					"select sum(debit - credit) from `tabGL Entry` where account in %(names)s and is_cancelled = 0",
-					{"names": cash},
+					"""select sum(debit - credit) from `tabGL Entry`
+					where account in %(names)s and is_cancelled = 0 and posting_date <= %(end)s""",
+					{"names": cash, "end": str(self.period.end)},
 				)[0][0]
 			)
-		self._ledger = {"months": months, "cash": balance}
+		self._ledger = {"months": months, "cash": balance, "roots": roots}
 		return self._ledger
+
+	def gl_between(self, root, start, end):
+		"""Income, expense or their difference between two days: the cards cover whole days,
+		which the monthly sums cannot."""
+		roots = self.ledger()["roots"]
+		totals = {"Income": 0, "Expense": 0}
+		for account, value in frappe.db.sql(
+			"""select account, sum(credit - debit) from `tabGL Entry`
+			where company = %s and is_cancelled = 0 and posting_date between %s and %s
+			group by account""",
+			(self.company, str(start), str(end)),
+		):
+			if roots.get(account) in totals:
+				totals[roots[account]] += flt(value)
+		income, expense = totals["Income"], -totals["Expense"]
+		return {"Income": income, "Expense": expense}.get(root, income - expense)
 
 	def gl_value(self, root, periods):
 		if root == "Cash":
@@ -555,18 +606,18 @@ class Figures:
 		return income - expense
 
 	def kpi(self, spec):
-		"""A figure for the year to date, this month against last, and its last twelve months.
-		Its route opens the list or report behind it with the same conditions applied."""
-		today = getdate(nowdate())
-		months = last_months(today)
+		"""A figure for the period, its last month against the one before, and the twelve months
+		up to its end. Its route opens the list or report behind it with the same conditions."""
+		period = self.period
+		months = period.months
 		this, before = months[-1], months[-2]
-		year_start, year_end = f"{today.year}-01-01", str(today)
+		start, end = str(period.start), str(period.end)
 		money = spec["k"] != "count"
 		if spec["k"] == "gl":
 			if not can_read("GL Entry") or not self.company:
 				return None
 			if spec["root"] == "Cash":
-				route = ["query-report", "General Ledger", {"company": self.company, "from_date": year_start, "to_date": year_end}]
+				route = ["query-report", "General Ledger", {"company": self.company, "from_date": start, "to_date": end}]
 				return card(spec, self.gl_value("Cash", []), money, None, None, route)
 			route = [
 				"query-report",
@@ -574,27 +625,27 @@ class Figures:
 				{
 					"company": self.company,
 					"filter_based_on": "Date Range",
-					"period_start_date": year_start,
-					"period_end_date": year_end,
+					"period_start_date": start,
+					"period_end_date": end,
 					"periodicity": "Monthly",
 				},
 			]
-			value = self.gl_value(spec["root"], [(today.year, m) for m in range(1, today.month + 1)])
+			value = self.gl_between(spec["root"], start, end)
 			series = [self.gl_value(spec["root"], [month]) for month in months]
 			return card(spec, value, money, series[-1], series[-2], route, series)
 		if not can_read(spec["dt"]):
 			return None
-		route = ["List", spec["dt"], self.list_filters(spec, year_start, year_end)]
+		route = ["List", spec["dt"], self.list_filters(spec, start, end)]
 		if not spec.get("d"):
 			return card(spec, self.measure(spec, None, None), money, None, None, route)
-		by_month = self.monthly(spec, months[0], today)
+		by_month = self.monthly(spec, months[0], period.end)
 		series = [by_month.get(month, 0) for month in months]
-		value = sum(v for (y, _m), v in by_month.items() if y == today.year)
+		value = self.measure(spec, start, end)
 		return card(spec, value, money, by_month.get(this, 0), by_month.get(before, 0), route, series)
 
 	def list_filters(self, spec, start, end):
 		"""What the list behind a card shows: the card's own conditions, the company,
-		and the year so far when the card is dated."""
+		and the period when the card is dated."""
 		filters = {}
 		for doctype, field, operator, value in conditions(spec):
 			key = field if doctype == spec["dt"] else f"{doctype}.{field}"
@@ -616,7 +667,7 @@ class Figures:
 		if _query_has_function("YEAR"):
 			rows = frappe.get_list(
 				doctype,
-				filters=[*filters, [doctype, spec["d"], "between", [f"{first[0]}-{first[1]:02d}-01", str(today)]]],
+				filters=[*filters, [doctype, spec["d"], "between", list(self.period.bounds(doctype, spec["d"], f"{first[0]}-{first[1]:02d}-01", today))]],
 				fields=[{"YEAR": spec["d"], "as": "y"}, {"MONTH": spec["d"], "as": "m"}, value],
 				group_by="y, m",
 				order_by="y asc, m asc",
@@ -630,7 +681,7 @@ class Figures:
 			end = str(today) if year == today.year else f"{year}-12-31"
 			rows = frappe.get_list(
 				doctype,
-				filters=[*filters, [doctype, spec["d"], "between", [start, end]]],
+				filters=[*filters, [doctype, spec["d"], "between", list(self.period.bounds(doctype, spec["d"], start, end))]],
 				fields=[{"MONTH": spec["d"], "as": "m"}, value],
 				group_by="m",
 				order_by="m asc",
@@ -652,18 +703,15 @@ class Figures:
 		return seen
 
 	def documents(self, module):
-		"""Per document: how many were made this month and last, drafts waiting, and whether
-		this user may make one. Every module has these, with or without set statistics."""
-		today = nowdate()
-		month_start = get_first_day(today)
-		last_start = add_months(month_start, -1)
-		last_end = add_days(month_start, -1)
+		"""Per document: how many were made in the period and in the one of the same length before
+		it, drafts waiting, and whether this user may make one. Every module has these."""
+		period = self.period
 		out = {}
 		for doctype in self.doctypes(module):
 			made = {"dt": doctype, "d": "creation", "w": {}}
 			row = {
-				"cur": int(self.measure(made, f"{month_start} 00:00:00", f"{today} 23:59:59.999999")),
-				"prev": int(self.measure(made, f"{last_start} 00:00:00", f"{last_end} 23:59:59.999999")),
+				"cur": int(self.measure(made, period.start, period.end)),
+				"prev": int(self.measure(made, period.before_start, period.before_end)),
 				"drafts": 0,
 				"new": 1 if frappe.has_permission(doctype, "create") else 0,
 			}
@@ -698,8 +746,8 @@ class Figures:
 		return late + soon + drafts
 
 	def recent(self, module, limit=10):
-		"""The latest documents of the module, newest first. By creation, which every
-		table indexes: sorting a large one by its last change took seconds."""
+		"""The latest documents of the module made in the period, newest first. By creation, which
+		every table indexes: sorting a large one by its last change took seconds."""
 		rows = []
 		for doctype in self.doctypes(module):
 			meta = frappe.get_meta(doctype)
@@ -714,6 +762,7 @@ class Figures:
 			extra = [f for f in (party, amount, "currency", "status", "payment_type", "is_return") if f and meta.has_field(f)]
 			fields = ["name", "creation", "modified", "docstatus", *dict.fromkeys(extra)]
 			filters = {"company": self.company} if self.company and meta.has_field("company") else {}
+			filters["creation"] = ["between", list(self.period.bounds(doctype, "creation"))]
 			for row in frappe.get_list(
 				doctype, filters=filters, fields=fields, order_by="creation desc", limit_page_length=6
 			):

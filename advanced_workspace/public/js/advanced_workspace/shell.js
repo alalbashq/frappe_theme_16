@@ -275,6 +275,62 @@ function run(scope) {
 	let company = localStorage.getItem("advanced_workspace_company") || null;
 	let request = 0;
 
+	// The period the figures cover. A ready-made one ("ytd", "month"…) is kept across visits and
+	// counted again each day; dates the user typed last for this visit only.
+	const PRESETS = ["ytd", "month", "last_month", "last_30", "last_year", "custom"];
+	const PRESET_WORDS = {
+		ytd: "Year to date", month: "This month", last_month: "Last month", last_30: "Last 30 days",
+		last_year: "Last year", custom: "Custom dates",
+	};
+	const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+	function presetRange(name) {
+		const today = new Date();
+		const y = today.getFullYear();
+		const m = today.getMonth();
+		if (name === "month") return [iso(new Date(y, m, 1)), iso(today)];
+		if (name === "last_month") return [iso(new Date(y, m - 1, 1)), iso(new Date(y, m, 0))];
+		if (name === "last_30") return [iso(new Date(y, m, today.getDate() - 29)), iso(today)];
+		if (name === "last_year") return [iso(new Date(y - 1, 0, 1)), iso(new Date(y - 1, 11, 31))];
+		return [iso(new Date(y, 0, 1)), iso(today)];
+	}
+	const period = (() => {
+		const saved = localStorage.getItem("advanced_workspace_period");
+		let preset = PRESETS.includes(saved) ? saved : "ytd";
+		let range = presetRange(preset);
+		if (preset === "custom") {
+			let dates = null;
+			try {
+				dates = JSON.parse(sessionStorage.getItem("advanced_workspace_dates"));
+			} catch (error) {
+				// a broken entry: the year to date
+			}
+			if (dates && dates[0] && dates[1]) range = dates;
+			else preset = "ytd"; // typed dates last for the visit they were typed in
+		}
+		return { preset, from: range[0], to: range[1] };
+	})();
+	// A server not yet restarted ignores the dates and sends the year to date: the picker says so
+	// rather than show dates the figures do not follow.
+	function periodSupported(yes) {
+		const tools = one(".aw-bar-tools");
+		if (!tools || yes) return;
+		tools.querySelectorAll("[data-preset], [data-from], [data-to]").forEach((el) => {
+			el.disabled = true;
+		});
+		const [from, to] = presetRange("ytd");
+		one("[data-preset]").value = "ytd";
+		one("[data-from]").value = from;
+		one("[data-to]").value = to;
+		tools.title = t("The dates work once the server restarts.");
+	}
+
+	function setPeriod(preset, from, to) {
+		period.preset = preset;
+		[period.from, period.to] = preset === "custom" ? [from, to].sort() : presetRange(preset);
+		localStorage.setItem("advanced_workspace_period", preset);
+		if (preset === "custom") sessionStorage.setItem("advanced_workspace_dates", JSON.stringify([period.from, period.to]));
+	}
+
 	function compact(value) {
 		const abs = Math.abs(value);
 		if (abs >= 1e6) return (value / 1e6).toFixed(2) + " M";
@@ -446,7 +502,11 @@ function run(scope) {
 		const docs = items.filter(([item]) => item.t === "dt");
 		const more = items.filter(([item]) => item.t !== "dt");
 		const options = home.companies.map((c) => `<option>${esc(c)}</option>`).join("");
-		const tools = `<span class="aw-bar-tools"><small>${t("Year to date")}</small>${
+		const presets = PRESETS.map((p) => `<option value="${p}">${t(PRESET_WORDS[p])}</option>`).join("");
+		const tools = `<span class="aw-bar-tools">
+      <select data-preset aria-label="${t("Period")}">${presets}</select>
+      <span class="aw-dates"><label><span>${t("From")}</span><input type="date" data-from value="${period.from}" max="${period.to}"></label>
+      <label><span>${t("To")}</span><input type="date" data-to value="${period.to}" min="${period.from}"></label></span>${
 			home.companies.length > 1 ? `<select data-company aria-label="${t("Company")}">${options}</select>` : ""
 		}<button data-refresh title="${t("Refresh")}" aria-label="${t("Refresh")}"><svg viewBox="0 0 24 24">${
 			ICONS.refresh
@@ -513,6 +573,26 @@ function run(scope) {
 			localStorage.setItem("advanced_workspace_company", company);
 			show(mod);
 		});
+		one("[data-preset]").value = period.preset;
+		one("[data-preset]").addEventListener("change", (event) => {
+			if (event.target.value === "custom") {
+				setPeriod("custom", period.from, period.to);
+				one("[data-from]").focus();
+				return;
+			}
+			setPeriod(event.target.value);
+			show(mod);
+		});
+		// typed dates take effect once both make a period: the from never after the to
+		const onDate = () => {
+			const from = one("[data-from]").value;
+			const to = one("[data-to]").value;
+			if (!from || !to) return;
+			setPeriod("custom", from, to);
+			show(mod);
+		};
+		one("[data-from]").addEventListener("change", onDate);
+		one("[data-to]").addEventListener("change", onDate);
 		one("[data-refresh]").addEventListener("click", () => show(mod, true));
 		all("[data-link]").forEach((el) => el.addEventListener("click", () => open(mod.items[el.dataset.link])));
 	}
@@ -546,15 +626,24 @@ function run(scope) {
 				: `<span class="aw-delta${card.delta < 0 ? " down" : ""}"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>${Math.abs(
 						card.delta
 				  )}%</span>`;
+		const [lastName, beforeName] = monthNames();
 		const compare = dated
-			? `<p class="aw-cmp"><span>${t("This month")} <b dir="ltr">${compact(card.cur)}</b></span><span>${t(
-					"Last month"
-			  )} <b dir="ltr">${compact(card.prev || 0)}</b></span></p>`
+			? `<p class="aw-cmp"><span>${lastName} <b dir="ltr">${compact(card.cur)}</b></span><span>${beforeName} <b dir="ltr">${compact(card.prev || 0)}</b></span></p>`
 			: "";
 		return `<button class="aw-cell${hero ? " hero" : ""}" data-kpi="${i}" title="${esc(card.l)}: ${full(card.v)}">
       <span class="aw-cell-label"><span>${esc(card.l)}</span>${delta}</span>
       <span class="aw-cell-value">${amount(card.v, card.m, currency)}</span>
       ${spark(card.series, hero)}${compare}</button>`;
+	}
+
+	// The two months a figure compares: "This month" and "Last month" when the period runs to
+	// today's month, otherwise their names.
+	const monthOnly = new Intl.DateTimeFormat(LANG === "ar" ? "ar-SA-u-nu-latn-ca-gregory" : "en-GB", { month: "long", year: "numeric" });
+	function monthNames() {
+		const end = new Date(`${period.to}T00:00:00`);
+		const now = new Date();
+		if (end.getFullYear() === now.getFullYear() && end.getMonth() === now.getMonth()) return [t("This month"), t("Last month")];
+		return [monthOnly.format(end), monthOnly.format(new Date(end.getFullYear(), end.getMonth() - 1, 1))];
 	}
 
 	function paintKpis(mod, data) {
@@ -617,10 +706,10 @@ function run(scope) {
 			if (figures) {
 				num.innerHTML =
 					figures.cur || figures.prev
-						? `<b dir="ltr">${figures.cur.toLocaleString("en-US")}</b><small>${t("This month")} · ${t(
-								"Last month"
+						? `<b dir="ltr">${figures.cur.toLocaleString("en-US")}</b><small>${t("In the period")} · ${t(
+								"The period before"
 						  )} <span dir="ltr">${figures.prev.toLocaleString("en-US")}</span></small>`
-						: `<b class="aw-dash">0</b><small>${t("Nothing new this month")}</small>`;
+						: `<b class="aw-dash">0</b><small>${t("Nothing new in the period")}</small>`;
 				if (figures.new) {
 					cellEl.querySelector("[data-new-slot]").innerHTML = `<button class="aw-plus" data-new title="${t(
 						"New"
@@ -730,7 +819,7 @@ function run(scope) {
 			if (sub) sub.textContent = t("Nothing yet");
 			box.innerHTML = `<div class="aw-empty">
           <svg viewBox="0 0 24 24"><path d="M3 13l2.5-7.5A2 2 0 0 1 7.4 4h9.2a2 2 0 0 1 1.9 1.5L21 13v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5z"/><path d="M3 13h5l1.5 2.5h5L16 13h5"/></svg>
-          <b>${t("No documents yet")}</b><p>${t("Documents made in this section show up here.")}</p></div>`;
+          <b>${t("No documents in this period")}</b><p>${t("Documents made in this section in the chosen period show up here.")}</p></div>`;
 			box.style.removeProperty("--rows");
 			return;
 		}
@@ -744,7 +833,7 @@ function run(scope) {
 
 	const CACHE_MS = 5 * 60 * 1000;
 	const cacheKey = (mod, part) =>
-		`advanced_workspace:${frappe.session.user}:${LANG}:${mod.key}:${company || ""}:${part}`;
+		`advanced_workspace:${frappe.session.user}:${LANG}:${mod.key}:${company || ""}:${period.from}:${period.to}:${part}`;
 	function cached(mod, part) {
 		try {
 			const saved = JSON.parse(sessionStorage.getItem(cacheKey(mod, part)));
@@ -760,13 +849,16 @@ function run(scope) {
 		const saved = !fresh && cached(mod, part);
 		if (saved) return paint(mod, saved);
 		try {
-			const data = await api({ action: "module", key: mod.key, company, part });
+			const data = await api({ action: "module", key: mod.key, company, part, from_date: period.from, to_date: period.to });
 			try {
 				sessionStorage.setItem(cacheKey(mod, part), JSON.stringify({ at: Date.now(), data }));
 			} catch (error) {
 				// storage full: the figures still show
 			}
-			if (mine === request) paint(mod, data);
+			if (mine === request) {
+				periodSupported(Boolean(data.period));
+				paint(mod, data);
+			}
 		} catch (error) {
 			if (mine !== request) return;
 			const boxes = part === "kpis" ? ["[data-figs]"] : ["[data-recent]"];

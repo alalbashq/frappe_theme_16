@@ -1,10 +1,152 @@
+
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced_workspace\n"
+"Project-Id-Version:  advanced_workspace\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-06 18:19+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ar\n"
+"Language-Team: ar <LL@li.org>\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
 "MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.16.0\n"
+
+msgctxt "Advanced Workspace"
+msgid "1 document"
+msgstr "مستند واحد"
+
+msgctxt "Advanced Workspace"
+msgid "2 documents"
+msgstr "مستندان"
+
+msgctxt "Advanced Workspace Login"
+msgid "A bill of materials for every product, and work orders that draw the materials and work out the true cost of everything off the line."
+msgstr "قائمة مواد لكل منتج، وأوامر تشغيل تصرف الخامات وتحسب التكلفة الحقيقية لكل اللي يطلع من الخط."
+
+msgctxt "Advanced Workspace Login"
+msgid "A lead asked and nobody called back?"
+msgstr "عميل سأل وما أحد رجع له؟"
+
+msgid "A link item needs its URL."
+msgstr "عنصر الرابط يحتاج رابطه."
+
+msgid "A module needs a name."
+msgstr "القسم يحتاج اسمًا."
+
+msgctxt "Purchase Invoice Item"
+msgid "Accepted Qty"
+msgstr "الكمية"
+
+msgctxt "Purchase Receipt Item"
+msgid "Accepted Quantity"
+msgstr "الكمية المقبولة"
+
+msgctxt "Advanced Workspace Module"
+msgid "Access"
+msgstr "الصلاحيات"
+
+msgctxt "Advanced Workspace Role"
+msgid "Access"
+msgstr "الصلاحية"
+
+msgctxt "Advanced Workspace"
+msgid "Access Management"
+msgstr "إدارة الوصول"
+
+msgctxt "Advanced Workspace Login"
+msgid "Accessories"
+msgstr "الإكسسوارات"
+
+msgctxt "Journal Entry Account"
+msgid "Account"
+msgstr "الحساب"
+
+msgctxt "Advanced Workspace"
+msgid "Accounts"
+msgstr "إدارة الحسابات"
+
+msgctxt "Advanced Workspace"
+msgid "Accounts Payable"
+msgstr "الحسابات الدائنة"
+
+msgctxt "Advanced Workspace"
+msgid "Accounts Receivable"
+msgstr "الحسابات المدينة"
+
+msgctxt "Advanced Workspace"
+msgid "Active Employees"
+msgstr "الموظفون النشطون"
+
+msgctxt "Advanced Workspace"
+msgid "Active Users"
+msgstr "المستخدمون النشطون"
+
+msgctxt "Advanced Workspace"
+msgid "Add"
+msgstr "إضافة"
+
+msgctxt "Advanced Workspace"
+msgid "Add item"
+msgstr "إضافة عنصر"
+
+msgctxt "Advanced Workspace"
+msgid "Add module"
+msgstr "إضافة قسم"
+
+msgctxt "Delivery Note"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Purchase Invoice"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Purchase Order"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Purchase Receipt"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Sales Invoice"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Sales Order"
+msgid "Additional Discount Amount"
+msgstr "مبلغ الخصم الإضافي"
+
+msgctxt "Delivery Note"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Purchase Invoice"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Purchase Order"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Purchase Receipt"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Sales Invoice"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Sales Order"
+msgid "Additional Discount Percentage"
+msgstr "نسبة الخصم الإضافية"
+
+msgctxt "Advanced Workspace"
+msgid "Additional Salary"
+msgstr "راتب إضافي"
 
 msgid "Advanced Workspace Item"
 msgstr "عنصر القائمة"
@@ -23,6 +165,1817 @@ msgstr "إحصائية المديول"
 
 msgid "Advanced Workspace User"
 msgstr "مستخدم مساحة العمل المتقدمة"
+
+msgctxt "Advanced Workspace"
+msgid "All Issues"
+msgstr "كل البلاغات"
+
+msgctxt "Advanced Workspace Login"
+msgid "All rights reserved."
+msgstr "جميع الحقوق محفوظة."
+
+msgctxt "Advanced Workspace"
+msgid "Amount"
+msgstr "القيمة"
+
+msgctxt "Delivery Note Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Purchase Invoice Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Purchase Order Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Purchase Receipt Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Sales Invoice Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Sales Invoice Payment"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Sales Order Item"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Stock Entry Detail"
+msgid "Amount"
+msgstr "المبلغ"
+
+msgctxt "Advanced Workspace"
+msgid "Apply"
+msgstr "تطبيق"
+
+msgctxt "Advanced Workspace"
+msgid "Asset Categories"
+msgstr "فئات الأصول"
+
+msgctxt "Advanced Workspace"
+msgid "Asset Movements"
+msgstr "حركة الأصول"
+
+msgctxt "Advanced Workspace"
+msgid "Assets"
+msgstr "الأصول"
+
+msgctxt "Advanced Workspace"
+msgid "Attendance"
+msgstr "الحضور"
+
+msgctxt "Advanced Workspace"
+msgid "Attendance Records"
+msgstr "سجلات الحضور"
+
+msgctxt "Advanced Workspace Login"
+msgid "Attendance, leave and payroll in one place, and staff check in and ask for leave from their phones. Goodbye to spreadsheets and paper."
+msgstr "الحضور والإجازات والرواتب في مكان واحد، والموظف يسجّل حضوره ويطلب إجازته من جواله. ودّع الجداول والورق."
+
+msgctxt "Advanced Workspace"
+msgid "Automatic"
+msgstr "تلقائي"
+
+msgctxt "Advanced Workspace"
+msgid "Balance Sheet"
+msgstr "قائمة المركز المالي"
+
+msgctxt "Advanced Workspace"
+msgid "Bank Accounts"
+msgstr "الحسابات البنكية"
+
+msgctxt "Stock Entry Detail"
+msgid "Basic Rate (as per Stock UOM)"
+msgstr "السعر"
+
+msgctxt "Advanced Workspace"
+msgid "Bill of Materials"
+msgstr "قائمة المواد"
+
+msgctxt "Advanced Workspace"
+msgid "Bills of Materials"
+msgstr "قوائم المواد"
+
+msgctxt "Advanced Workspace"
+msgid "Budget Variance"
+msgstr "انحراف الموازنة"
+
+msgctxt "Advanced Workspace"
+msgid "Budgets"
+msgstr "الموازنات"
+
+msgctxt "Advanced Workspace Login"
+msgid "CRM"
+msgstr "إدارة العملاء CRM"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Calculation"
+msgstr "الحساب"
+
+msgctxt "Advanced Workspace"
+msgid "Cancel"
+msgstr "إلغاء"
+
+msgctxt "Advanced Workspace"
+msgid "Cancelled"
+msgstr "ملغى"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Cash"
+msgstr "النقدية والبنوك"
+
+msgctxt "Advanced Workspace"
+msgid "Cash Flow"
+msgstr "التدفقات النقدية"
+
+msgctxt "Advanced Workspace"
+msgid "Cash and Bank Balance"
+msgstr "رصيد النقدية والبنوك"
+
+msgctxt "Sales Invoice"
+msgid "Change Amount"
+msgstr "المبلغ المتبقي للزبون"
+
+msgctxt "Advanced Workspace"
+msgid "Chart of Accounts"
+msgstr "الشجرة المحاسبية"
+
+msgid "Choose a period of ten years or less."
+msgstr "اختر فترة لا تزيد عن عشر سنوات."
+
+msgctxt "Advanced Workspace"
+msgid "Click the table to edit the filters"
+msgstr "اضغط على الجدول لتعديل الفلاتر"
+
+msgctxt "Advanced Workspace"
+msgid "Closing Shift"
+msgstr "وردية الإغلاق"
+
+msgctxt "Advanced Workspace Login"
+msgid "Clothing"
+msgstr "الملابس"
+
+msgctxt "Advanced Workspace"
+msgid "Company"
+msgstr "الشركة"
+
+msgctxt "Advanced Workspace"
+msgid "Condition"
+msgstr "الشرط"
+
+msgctxt "Advanced Workspace"
+msgid "Cost Centers"
+msgstr "مراكز التكلفة"
+
+msgctxt "Advanced Workspace"
+msgid "Could not load. Open the module again."
+msgstr "تعذر التحميل. أعد فتح المديول."
+
+msgctxt "Advanced Workspace Stat"
+msgid "Count"
+msgstr "عدد"
+
+msgctxt "Journal Entry Account"
+msgid "Credit"
+msgstr "دائن"
+
+msgctxt "Advanced Workspace"
+msgid "Custom dates"
+msgstr "تواريخ مخصصة"
+
+msgctxt "Sales Invoice"
+msgid "Customer"
+msgstr "العميل"
+
+msgctxt "Advanced Workspace"
+msgid "Customer Receivables"
+msgstr "مستحقات العملاء"
+
+msgctxt "Advanced Workspace"
+msgid "Customers"
+msgstr "العملاء"
+
+msgctxt "Delivery Note"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "Purchase Order"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "Purchase Receipt"
+msgid "Date"
+msgstr "التاريخ"
+
+# the main screens customers work on, worded as the invoices are
+msgctxt "Sales Order"
+msgid "Date"
+msgstr "التاريخ"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Date Field"
+msgstr "حقل التاريخ"
+
+msgctxt "Journal Entry Account"
+msgid "Debit"
+msgstr "مدين"
+
+msgctxt "Stock Entry"
+msgid "Default Source Warehouse"
+msgstr "من مخزن"
+
+msgctxt "Stock Entry"
+msgid "Default Target Warehouse"
+msgstr "إلى مخزن"
+
+msgctxt "Sales Order Item"
+msgid "Delivery Date"
+msgstr "تاريخ التسليم"
+
+msgctxt "Advanced Workspace"
+msgid "Delivery Note"
+msgstr "إذن تسليم"
+
+msgctxt "Advanced Workspace"
+msgid "Delivery Notes"
+msgstr "أذونات التسليم"
+
+msgctxt "Advanced Workspace Module"
+msgid "Details"
+msgstr "التفاصيل"
+
+msgctxt "Advanced Workspace Item"
+msgid "DocType"
+msgstr "مستند"
+
+msgctxt "Advanced Workspace Item"
+msgid "DocType View"
+msgstr "طريقة العرض"
+
+msgctxt "Advanced Workspace"
+msgid "Document"
+msgstr "المستند"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Document Type"
+msgstr "نوع المستند"
+
+msgctxt "Advanced Workspace"
+msgid "Documents"
+msgstr "المستندات"
+
+msgctxt "Advanced Workspace Settings"
+msgid "Documents Every Role Reads (one per line)"
+msgstr "مستندات يقرؤها كل دور (سطر لكل مستند)"
+
+msgctxt "Advanced Workspace Module"
+msgid "Documents Needing Read Access (one per line)"
+msgstr "مستندات تحتاج صلاحية قراءة (سطر لكل مستند)"
+
+msgctxt "Advanced Workspace"
+msgid "Documents made in this section in the chosen period show up here."
+msgstr "تظهر هنا مستندات هذا القسم المنشأة في الفترة المختارة."
+
+msgctxt "Advanced Workspace"
+msgid "Documents made in this section show up here."
+msgstr "أول ما تسجّل مستندًا في هذا القسم يظهر هنا."
+
+msgctxt "Advanced Workspace Login"
+msgid "Don't leave customers waiting at the till. The point of sale keeps going offline and uploads every invoice once the connection is back."
+msgstr "لا تخلّي الزبون واقف عند الكاشير. نقطة البيع تكمّل بدون نت، وأول ما يرجع ترفع كل الفواتير لحالها."
+
+msgctxt "Advanced Workspace"
+msgid "Done"
+msgstr "تم"
+
+msgctxt "Advanced Workspace"
+msgid "Drag modules and items into order, hide them, or add new ones."
+msgstr "اسحب الأقسام والعناصر لترتيبها، أو أخفِها، أو أضف جديدًا."
+
+msgctxt "Advanced Workspace"
+msgid "Drag to reorder"
+msgstr "اسحب لتغيير الترتيب"
+
+msgctxt "Advanced Workspace"
+msgid "Edit"
+msgstr "تعديل"
+
+msgctxt "Advanced Workspace Item"
+msgid "Edit"
+msgstr "تعديل"
+
+# arranging the menu
+msgctxt "Advanced Workspace"
+msgid "Edit Workspace"
+msgstr "تعديل مساحة العمل"
+
+msgctxt "Advanced Workspace Item"
+msgid "Edit and Submit"
+msgstr "تعديل واعتماد"
+
+msgctxt "Advanced Workspace"
+msgid "Edit item"
+msgstr "تعديل عنصر"
+
+msgctxt "Advanced Workspace"
+msgid "Edit module"
+msgstr "تعديل قسم"
+
+msgctxt "Advanced Workspace"
+msgid "Employees"
+msgstr "الموظفون"
+
+msgctxt "Advanced Workspace Item"
+msgid "Enabled"
+msgstr "مفعل"
+
+msgctxt "Advanced Workspace Module"
+msgid "Enabled"
+msgstr "مفعل"
+
+# Journal Entry, in the same layout
+msgctxt "Journal Entry"
+msgid "Entry Details"
+msgstr "تفاصيل القيد"
+
+msgctxt "Stock Entry"
+msgid "Entry Details"
+msgstr "تفاصيل الحركة"
+
+msgctxt "Advanced Workspace Login"
+msgid "Every item's balance in every warehouse, and every transfer recorded step by step. What's on screen is what's on the shelf."
+msgstr "رصيد كل صنف في كل مستودع، وكل تحويل بينها مسجّل خطوة بخطوة. اللي على الشاشة هو اللي على الرف."
+
+msgctxt "Advanced Workspace Login"
+msgid "Every lead and every deal in its place, and you know who needs a follow-up today. Don't let an opportunity go to someone else."
+msgstr "كل عميل محتمل وكل صفقة في مكانها، وتعرف مين لازم تتابع اليوم. لا تخلّي فرصة تروح لغيرك."
+
+msgctxt "Advanced Workspace Login"
+msgid "Every piece with its barcode and price, and how many are left in each branch without counting by hand."
+msgstr "كل قطعة بباركودها وسعرها، وتعرف كم باقي منها في كل فرع بدون ما تعدّها بيدك."
+
+msgctxt "Advanced Workspace Login"
+msgid "Every style with its sizes and colours, every piece with its barcode. See what's left of each size in a second, and print price tags yourself."
+msgstr "كل موديل بمقاساته وألوانه، ولكل قطعة باركود. تعرف وش باقي من كل مقاس بثانية، وملصقات الأسعار تطبعها بنفسك."
+
+msgctxt "Advanced Workspace Stat"
+msgid "Expense"
+msgstr "المصروفات"
+
+msgctxt "Advanced Workspace"
+msgid "Expense Claim"
+msgstr "مطالبة مصروف"
+
+msgctxt "Advanced Workspace"
+msgid "Expense Claims"
+msgstr "مطالبات المصروفات"
+
+msgctxt "Advanced Workspace"
+msgid "Field"
+msgstr "الحقل"
+
+msgctxt "Advanced Workspace"
+msgid "Filters"
+msgstr "الفلاتر"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Filters"
+msgstr "الفلاتر"
+
+msgctxt "Advanced Workspace"
+msgid "Financial Management"
+msgstr "الإدارة المالية"
+
+msgctxt "Advanced Workspace"
+msgid "Fixed Asset Register"
+msgstr "سجل الأصول الثابتة"
+
+msgctxt "Advanced Workspace"
+msgid "Fixed Assets"
+msgstr "الأصول الثابتة"
+
+# Frappe 16.5x's sign-in link, which its own catalogue leaves empty
+msgid "Forgot password?"
+msgstr "نسيت كلمة المرور؟"
+
+msgid "Form Layout"
+msgstr "تنسيق النماذج"
+
+msgctxt "Advanced Workspace"
+msgid "From"
+msgstr "من"
+
+msgctxt "Advanced Workspace"
+msgid "Full Screen"
+msgstr "ملء الشاشة"
+
+msgctxt "Advanced Workspace"
+msgid "General Ledger"
+msgstr "دفتر الأستاذ العام"
+
+msgctxt "Advanced Workspace Login"
+msgid "Good evening"
+msgstr "مساء الخير"
+
+msgctxt "Advanced Workspace Login"
+msgid "Good morning"
+msgstr "صباح الخير"
+
+msgctxt "Delivery Note"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Purchase Invoice"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Purchase Order"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Purchase Receipt"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Sales Invoice"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Sales Order"
+msgid "Grand Total"
+msgstr "المجموع الكلي"
+
+msgctxt "Advanced Workspace"
+msgid "Hidden"
+msgstr "مخفي"
+
+msgctxt "Advanced Workspace"
+msgid "Hide"
+msgstr "إخفاء"
+
+msgctxt "Advanced Workspace"
+msgid "Holiday Lists"
+msgstr "قوائم العطلات"
+
+msgctxt "Advanced Workspace"
+msgid "Home"
+msgstr "الرئيسية"
+
+msgctxt "Advanced Workspace"
+msgid "Human Resources"
+msgstr "الموارد البشرية"
+
+msgctxt "Advanced Workspace Login"
+msgid "Human resources"
+msgstr "الموارد البشرية"
+
+msgctxt "Advanced Workspace Login"
+msgid "Hunting for a size while the customer waits?"
+msgstr "تدوّر المقاس والزبون ينتظر؟"
+
+msgctxt "Advanced Workspace"
+msgid "Icon"
+msgstr "الأيقونة"
+
+msgctxt "Advanced Workspace Item"
+msgid "Icon"
+msgstr "الأيقونة"
+
+msgctxt "Advanced Workspace Module"
+msgid "Icon"
+msgstr "الأيقونة"
+
+msgctxt "Advanced Workspace Login"
+msgid "In stock on screen, empty on the shelf?"
+msgstr "النظام يقول موجود والرف فاضي؟"
+
+msgctxt "Advanced Workspace"
+msgid "In the period"
+msgstr "في الفترة"
+
+msgctxt "Sales Invoice"
+msgid "Include Payment (POS)"
+msgstr "تضمين الدفع (نقاط البيع)"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Income"
+msgstr "الإيرادات"
+
+msgctxt "Advanced Workspace"
+msgid "Income Statement"
+msgstr "قائمة الدخل"
+
+msgctxt "Advanced Workspace Login"
+msgid "Internet down? Sales don't stop"
+msgstr "النت فصل؟ البيع ما يوقف"
+
+msgctxt "Purchase Invoice"
+msgid "Invoice Details"
+msgstr "تفاصيل الفاتورة"
+
+msgctxt "Sales Invoice"
+msgid "Invoice Details"
+msgstr "تفاصيل الفاتورة"
+
+msgctxt "Sales Invoice"
+msgid "Is Return (Credit Note)"
+msgstr "هل هو مرتجع (مذكرة ائتمانية)"
+
+msgctxt "Purchase Invoice"
+msgid "Is Return (Debit Note)"
+msgstr "هل هو مرتجع (إشعار مدين)"
+
+msgctxt "Advanced Workspace"
+msgid "Issues"
+msgstr "البلاغات"
+
+msgctxt "Purchase Invoice Item"
+msgid "Item"
+msgstr "الصنف"
+
+msgctxt "Sales Invoice Item"
+msgid "Item"
+msgstr "الصنف"
+
+msgctxt "Delivery Note Item"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Material Request Item"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Purchase Order Item"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Purchase Receipt Item"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Sales Order Item"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Stock Entry Detail"
+msgid "Item Code"
+msgstr "الصنف"
+
+msgctxt "Delivery Note Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Material Request Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Purchase Invoice Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Purchase Order Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Purchase Receipt Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Sales Invoice Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Sales Order Item"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Stock Entry Detail"
+msgid "Item Name"
+msgstr "اسم الصنف"
+
+msgctxt "Advanced Workspace"
+msgid "Items"
+msgstr "الأصناف"
+
+msgctxt "Advanced Workspace"
+msgid "Job Card"
+msgstr "بطاقة عمل"
+
+msgctxt "Advanced Workspace"
+msgid "Journal Entries"
+msgstr "القيود اليومية"
+
+msgctxt "Advanced Workspace Module"
+msgid "Key"
+msgstr "المعرّف"
+
+msgctxt "Advanced Workspace"
+msgid "Label"
+msgstr "الاسم الظاهر"
+
+msgctxt "Advanced Workspace Item"
+msgid "Label"
+msgstr "الاسم"
+
+msgctxt "Advanced Workspace Module"
+msgid "Label"
+msgstr "الاسم"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Label"
+msgstr "الاسم"
+
+msgctxt "Advanced Workspace"
+msgid "Last 30 days"
+msgstr "آخر 30 يومًا"
+
+msgctxt "Advanced Workspace"
+msgid "Last month"
+msgstr "الشهر الماضي"
+
+msgctxt "Advanced Workspace"
+msgid "Last year"
+msgstr "السنة الماضية"
+
+msgctxt "Advanced Workspace"
+msgid "Latest documents"
+msgstr "آخر المستندات"
+
+msgctxt "Advanced Workspace"
+msgid "Lead Details"
+msgstr "تفاصيل العملاء المحتملين"
+
+msgctxt "Advanced Workspace"
+msgid "Leads"
+msgstr "العملاء المحتملون"
+
+msgctxt "Advanced Workspace"
+msgid "Leads and Opportunities"
+msgstr "إدارة العملاء المحتملين"
+
+msgctxt "Advanced Workspace"
+msgid "Leave Application"
+msgstr "طلب إجازة"
+
+msgctxt "Advanced Workspace"
+msgid "Leave Applications"
+msgstr "طلبات الإجازة"
+
+msgctxt "Advanced Workspace"
+msgid "Leave Balances"
+msgstr "أرصدة الإجازات"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Leave empty for a figure with no period, such as what customers owe now."
+msgstr "اتركه فارغًا لرقم بلا فترة، مثل ما على العملاء الآن."
+
+msgctxt "Advanced Workspace Stat"
+msgid "Ledger"
+msgstr "الأستاذ العام"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Ledger Line"
+msgstr "بند الأستاذ العام"
+
+msgctxt "Advanced Workspace Item"
+msgid "Left empty, the item shows the icon of what it opens."
+msgstr "إذا تُركت فارغة، يظهر العنصر بأيقونة ما يفتحه."
+
+msgctxt "Advanced Workspace"
+msgid "Left empty, the item takes the name of what it opens."
+msgstr "إذا تركته فارغًا يأخذ العنصر اسم ما يفتحه."
+
+msgctxt "Advanced Workspace Login"
+msgid "Let the system send it for you: the moment you approve an invoice, the system sends it to your customer on WhatsApp as a PDF, and its key alerts reach your phone."
+msgstr "خلّ النظام يرسلها عنك: أول ما تعتمد الفاتورة، النظام يرسلها لعميلك على الواتساب PDF، وتنبيهاته المهمة توصل لجوالك."
+
+msgctxt "Advanced Workspace"
+msgid "Link"
+msgstr "رابط"
+
+msgctxt "Advanced Workspace"
+msgid "Link To"
+msgstr "يفتح"
+
+msgctxt "Advanced Workspace Item"
+msgid "Link To"
+msgstr "مرتبط بـ"
+
+msgctxt "Advanced Workspace Module"
+msgid "Linked Documents"
+msgstr "مستندات مرتبطة"
+
+msgctxt "Advanced Workspace Item"
+msgid "List"
+msgstr "قائمة"
+
+msgctxt "Advanced Workspace"
+msgid "Loading"
+msgstr "جارٍ التحميل"
+
+msgctxt "Advanced Workspace Login"
+msgid "Long queue, annoyed customers?"
+msgstr "الطابور طويل والزبون متضايق؟"
+
+msgctxt "Advanced Workspace Login"
+msgid "MYSYS"
+msgstr "نظامي"
+
+msgctxt "Advanced Workspace"
+msgid "Main Menu"
+msgstr "القائمة الرئيسية"
+
+msgctxt "Advanced Workspace Role"
+msgid "Manager"
+msgstr "مدير"
+
+msgctxt "Advanced Workspace Item"
+msgid "Manager Edits"
+msgstr "المدير يعدّل"
+
+msgctxt "Advanced Workspace"
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+msgctxt "Advanced Workspace Login"
+msgid "Manufacturing"
+msgstr "التصنيع"
+
+msgctxt "Advanced Workspace"
+msgid "Material Request"
+msgstr "طلب مواد"
+
+msgctxt "Advanced Workspace"
+msgid "Material Requests"
+msgstr "طلبات المواد"
+
+msgctxt "Advanced Workspace Login"
+msgid "Measurements kept from the first visit, every order split into pieces you can follow to delivery, and tailors' piece rates worked out for you."
+msgstr "المقاسات محفوظة من أول زيارة، وكل طلب مقسوم قطع تعرف وين وصلت لين التسليم. وأجور الخياطين بالقطعة تنحسب لحالها."
+
+msgctxt "Advanced Workspace"
+msgid "Menu"
+msgstr "القائمة"
+
+msgctxt "Advanced Workspace Module"
+msgid "Menu Items"
+msgstr "عناصر القائمة"
+
+msgctxt "Advanced Workspace"
+msgid "Menu Settings"
+msgstr "إعدادات القائمة"
+
+msgctxt "Sales Invoice Payment"
+msgid "Mode of Payment"
+msgstr "طريقة الدفع"
+
+msgctxt "Advanced Workspace"
+msgid "Module Settings"
+msgstr "إعدادات القسم"
+
+msgid "Module {0} no longer exists. Reload the page."
+msgstr "القسم {0} لم يعد موجودًا. أعد تحميل الصفحة."
+
+msgctxt "Advanced Workspace"
+msgid "Modules"
+msgstr "المديولات"
+
+msgctxt "Advanced Workspace Login"
+msgid "Month end, and payroll again?"
+msgstr "آخر الشهر وهمّ الرواتب؟"
+
+msgctxt "Advanced Workspace"
+msgid "Monthly Attendance"
+msgstr "كشف الحضور الشهري"
+
+msgctxt "Payment Entry"
+msgid "More Info"
+msgstr "المزيد من المعلومات"
+
+msgctxt "Advanced Workspace"
+msgid "My Account"
+msgstr "حسابي"
+
+msgctxt "Advanced Workspace"
+msgid "Name"
+msgstr "الاسم"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Net"
+msgstr "صافي الربح"
+
+msgctxt "Advanced Workspace"
+msgid "Net Pay"
+msgstr "صافي الرواتب"
+
+msgctxt "Advanced Workspace"
+msgid "Net Profit"
+msgstr "صافي الربح"
+
+msgctxt "Advanced Workspace"
+msgid "New"
+msgstr "جديد"
+
+msgctxt "Advanced Workspace"
+msgid "No documents in this period"
+msgstr "لا مستندات في هذه الفترة"
+
+msgctxt "Advanced Workspace"
+msgid "No documents yet"
+msgstr "لا توجد مستندات بعد"
+
+msgctxt "Advanced Workspace"
+msgid "No documents yet."
+msgstr "لا توجد مستندات بعد."
+
+msgctxt "Advanced Workspace"
+msgid "No filters. Click to add them."
+msgstr "بدون فلاتر. اضغط لإضافتها"
+
+msgctxt "Advanced Workspace"
+msgid "No modules are assigned to your account. Ask your administrator for a role."
+msgstr "لا توجد مديولات مخصصة لحسابك. اطلب من مدير النظام إسناد دور لك."
+
+msgctxt "Advanced Workspace"
+msgid "Non Conformance"
+msgstr "عدم المطابقة"
+
+msgctxt "Advanced Workspace"
+msgid "Nothing is waiting for you"
+msgstr "لا شيء ينتظرك الآن"
+
+msgctxt "Advanced Workspace"
+msgid "Nothing new in the period"
+msgstr "لا جديد في هذه الفترة"
+
+msgctxt "Advanced Workspace"
+msgid "Nothing new this month"
+msgstr "لا جديد هذا الشهر"
+
+msgctxt "Advanced Workspace"
+msgid "Nothing yet"
+msgstr "لا شيء بعد"
+
+msgctxt "Advanced Workspace"
+msgid "Notifications"
+msgstr "التنبيهات"
+
+msgctxt "Advanced Workspace"
+msgid "Open Issues"
+msgstr "البلاغات المفتوحة"
+
+msgctxt "Advanced Workspace"
+msgid "Open Point of Sale"
+msgstr "فتح نقطة البيع"
+
+msgctxt "Advanced Workspace"
+msgid "Open Projects"
+msgstr "المشاريع المفتوحة"
+
+msgctxt "Advanced Workspace"
+msgid "Open Tasks"
+msgstr "المهام المفتوحة"
+
+msgctxt "Advanced Workspace"
+msgid "Opening Shift"
+msgstr "وردية الفتح"
+
+msgctxt "Advanced Workspace Module"
+msgid "Opens First Item Directly"
+msgstr "يفتح العنصر الأول مباشرة"
+
+msgctxt "Advanced Workspace"
+msgid "Opportunities"
+msgstr "الفرص"
+
+msgctxt "Advanced Workspace Login"
+msgid "Orders print in the kitchen the moment they're saved, each station on its own printer. No lost tickets, no mix-ups."
+msgstr "الطلب ينطبع في المطبخ أول ما ينحفظ، وكل قسم تطلع أصنافه على طابعته. لا ورق يضيع ولا لخبطة."
+
+msgctxt "Purchase Invoice"
+msgid "Outstanding Amount"
+msgstr "المبلغ المستحق"
+
+msgctxt "Sales Invoice"
+msgid "Outstanding Amount"
+msgstr "المبلغ المستحق"
+
+msgctxt "Advanced Workspace"
+msgid "Overview"
+msgstr "نظرة عامة"
+
+msgctxt "Advanced Workspace"
+msgid "POS Invoice"
+msgstr "فاتورة نقطة البيع"
+
+msgctxt "Advanced Workspace"
+msgid "POS Invoices"
+msgstr "فواتير نقاط البيع"
+
+msgctxt "Sales Invoice"
+msgid "POS Profile"
+msgstr "ملف نقطة البيع"
+
+msgctxt "Advanced Workspace"
+msgid "POS Profiles"
+msgstr "ملفات نقاط البيع"
+
+msgctxt "Advanced Workspace"
+msgid "Page"
+msgstr "صفحة"
+
+msgctxt "Advanced Workspace Item"
+msgid "Page"
+msgstr "صفحة"
+
+msgctxt "Purchase Invoice"
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+msgctxt "Sales Invoice"
+msgid "Paid Amount"
+msgstr "المبلغ المدفوع"
+
+msgctxt "Advanced Workspace"
+msgid "Party"
+msgstr "الطرف"
+
+msgctxt "Advanced Workspace"
+msgid "Payment Entries"
+msgstr "سندات الصرف والقبض"
+
+msgctxt "Advanced Workspace"
+msgid "Payment Entry"
+msgstr "سند نقدي"
+
+msgctxt "Advanced Workspace"
+msgid "Payroll"
+msgstr "الرواتب"
+
+msgctxt "Advanced Workspace"
+msgid "Payroll Entry"
+msgstr "مسير الرواتب"
+
+msgctxt "Advanced Workspace"
+msgid "Period"
+msgstr "الفترة"
+
+msgctxt "Advanced Workspace"
+msgid "Point of Sale"
+msgstr "نقاط البيع"
+
+msgctxt "Advanced Workspace Login"
+msgid "Point of sale"
+msgstr "نقطة البيع"
+
+msgctxt "Journal Entry"
+msgid "Posting Date"
+msgstr "التاريخ"
+
+msgctxt "Payment Entry"
+msgid "Posting Date"
+msgstr "التاريخ"
+
+msgctxt "Purchase Invoice"
+msgid "Posting Date"
+msgstr "التاريخ"
+
+# Sales Invoice, worded as the reference layout words it
+msgctxt "Sales Invoice"
+msgid "Posting Date"
+msgstr "التاريخ"
+
+msgctxt "Stock Entry"
+msgid "Posting Date"
+msgstr "التاريخ"
+
+msgctxt "Advanced Workspace"
+msgid "Production Analytics"
+msgstr "تحليل الإنتاج"
+
+msgctxt "Advanced Workspace"
+msgid "Production Plan"
+msgstr "خطة الإنتاج"
+
+msgctxt "Advanced Workspace"
+msgid "Project Management"
+msgstr "إدارة المشاريع"
+
+msgctxt "Advanced Workspace"
+msgid "Project Summary"
+msgstr "ملخص المشاريع"
+
+msgctxt "Advanced Workspace"
+msgid "Projects"
+msgstr "المشاريع"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Analytics"
+msgstr "تحليل المشتريات"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Invoice"
+msgstr "فاتورة مشتريات"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Invoices"
+msgstr "فواتير المشتريات"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Order"
+msgstr "أمر شراء"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Orders"
+msgstr "أوامر الشراء"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Receipt"
+msgstr "إيصال استلام"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Receipts"
+msgstr "إيصالات الاستلام"
+
+msgctxt "Advanced Workspace"
+msgid "Purchase Register"
+msgstr "سجل المشتريات"
+
+msgctxt "Advanced Workspace"
+msgid "Purchasing"
+msgstr "إدارة المشتريات"
+
+msgctxt "Stock Entry Detail"
+msgid "Qty"
+msgstr "الكمية"
+
+msgctxt "Sales Invoice Item"
+msgid "Qty (Warehouse)"
+msgstr "الكمية المتاحة في المستودع"
+
+msgctxt "Advanced Workspace"
+msgid "Quality"
+msgstr "الجودة"
+
+msgctxt "Advanced Workspace"
+msgid "Quality Inspection"
+msgstr "فحص الجودة"
+
+msgctxt "Advanced Workspace"
+msgid "Quality Inspections"
+msgstr "فحوصات الجودة"
+
+msgctxt "Delivery Note Item"
+msgid "Quantity"
+msgstr "الكمية"
+
+msgctxt "Material Request Item"
+msgid "Quantity"
+msgstr "الكمية"
+
+msgctxt "Purchase Order Item"
+msgid "Quantity"
+msgstr "الكمية"
+
+msgctxt "Sales Invoice Item"
+msgid "Quantity"
+msgstr "الكمية"
+
+msgctxt "Sales Order Item"
+msgid "Quantity"
+msgstr "الكمية"
+
+msgctxt "Advanced Workspace"
+msgid "Quotation"
+msgstr "عرض سعر"
+
+msgctxt "Advanced Workspace"
+msgid "Quotations"
+msgstr "عروض الأسعار"
+
+msgctxt "Delivery Note Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Purchase Invoice Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Purchase Order Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Purchase Receipt Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Sales Invoice Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Sales Order Item"
+msgid "Rate"
+msgstr "السعر"
+
+msgctxt "Advanced Workspace Module"
+msgid "Read Only for Module Roles"
+msgstr "قراءة فقط لأدوار المديول"
+
+msgctxt "Purchase Receipt Item"
+msgid "Received Quantity"
+msgstr "الكمية المستلمة"
+
+msgctxt "Advanced Workspace"
+msgid "Refresh"
+msgstr "تحديث"
+
+msgctxt "Purchase Receipt Item"
+msgid "Rejected Quantity"
+msgstr "الكمية المرفوضة"
+
+msgctxt "Payment Entry"
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgctxt "Purchase Invoice"
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgctxt "Sales Invoice"
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgctxt "Stock Entry"
+msgid "Remarks"
+msgstr "ملاحظات"
+
+msgctxt "Advanced Workspace"
+msgid "Remove"
+msgstr "إزالة"
+
+msgctxt "Advanced Workspace"
+msgid "Report"
+msgstr "تقرير"
+
+msgctxt "Advanced Workspace Item"
+msgid "Report"
+msgstr "تقرير"
+
+msgctxt "Advanced Workspace"
+msgid "Reports and pages"
+msgstr "التقارير والصفحات"
+
+msgctxt "Advanced Workspace Login"
+msgid "Reps take orders, invoice and collect at the customer's door, and every visit is logged with its location. You know what happened without leaving your desk."
+msgstr "المندوب يطلب ويفوتر ويحصّل من عند العميل، وكل زيارة تتسجّل بموقعها. تعرف وش صار وأنت بمكانك."
+
+msgctxt "Material Request Item"
+msgid "Required By"
+msgstr "مطلوب بتاريخ"
+
+msgctxt "Purchase Order Item"
+msgid "Required By"
+msgstr "مطلوب بتاريخ"
+
+msgctxt "Advanced Workspace Login"
+msgid "Restaurants"
+msgstr "المطاعم"
+
+msgctxt "Purchase Invoice"
+msgid "Return Details"
+msgstr "تفاصيل المرتجع"
+
+msgctxt "Sales Invoice"
+msgid "Return Details"
+msgstr "تفاصيل المرتجع"
+
+msgctxt "Advanced Workspace Item"
+msgid "Rights"
+msgstr "الصلاحيات"
+
+msgctxt "Advanced Workspace Role"
+msgid "Role"
+msgstr "الدور"
+
+msgctxt "Advanced Workspace"
+msgid "Role Profiles"
+msgstr "ملفات الأدوار"
+
+msgctxt "Advanced Workspace Module"
+msgid "Roles"
+msgstr "الأدوار"
+
+msgctxt "Delivery Note"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Purchase Invoice"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Purchase Order"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Purchase Receipt"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Sales Invoice"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Sales Order"
+msgid "Rounded Total"
+msgstr "الإجمالي المقرّب"
+
+msgctxt "Advanced Workspace Login"
+msgid "Routes and reps"
+msgstr "خطوط السير والمندوبين"
+
+msgctxt "Advanced Workspace Login"
+msgid "Rush hour, and no order gets lost"
+msgstr "وقت الزحمة، ولا طلب يضيع"
+
+msgctxt "Advanced Workspace"
+msgid "Salary Assignment"
+msgstr "تعيين هيكل الراتب"
+
+msgctxt "Advanced Workspace"
+msgid "Salary Register"
+msgstr "سجل الرواتب"
+
+msgctxt "Advanced Workspace"
+msgid "Salary Slip"
+msgstr "قسيمة الراتب"
+
+msgctxt "Advanced Workspace"
+msgid "Salary Slips"
+msgstr "قسائم الرواتب"
+
+msgctxt "Advanced Workspace"
+msgid "Salary Structure"
+msgstr "هيكل الراتب"
+
+msgctxt "Advanced Workspace"
+msgid "Sales"
+msgstr "إدارة المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Analytics"
+msgstr "تحليل المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Invoice"
+msgstr "فاتورة مبيعات"
+
+msgctxt "Sales Invoice"
+msgid "Sales Invoice Payment"
+msgstr "دفع فاتورة المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Invoices"
+msgstr "فواتير المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Order"
+msgstr "أمر بيع"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Orders"
+msgstr "أوامر البيع"
+
+msgctxt "Delivery Note"
+msgid "Sales Partner"
+msgstr "مندوب المبيعات"
+
+# the reference calls the sales partner the sales rep
+msgctxt "Sales Invoice"
+msgid "Sales Partner"
+msgstr "مندوب المبيعات"
+
+msgctxt "Sales Order"
+msgid "Sales Partner"
+msgstr "مندوب المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Sales Register"
+msgstr "سجل المبيعات"
+
+msgctxt "Advanced Workspace"
+msgid "Save"
+msgstr "حفظ"
+
+msgctxt "Advanced Workspace"
+msgid "Saved"
+msgstr "محفوظ"
+
+msgctxt "Advanced Workspace Login"
+msgid "Scale barcodes carry the weight and the price, and offers apply to the bill with no maths. The queue keeps moving."
+msgstr "باركود الميزان يقرأ الوزن والسعر لحاله، والعروض تنطبق على الفاتورة بدون حسبة. والطابور يمشي."
+
+msgctxt "Delivery Note"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Material Request"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Purchase Invoice"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Purchase Order"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Purchase Receipt"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Sales Invoice"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Sales Order"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Stock Entry"
+msgid "Scan Barcode"
+msgstr "مسح الباركود"
+
+msgctxt "Advanced Workspace"
+msgid "Search"
+msgstr "بحث"
+
+msgctxt "Advanced Workspace Module"
+msgid "Sequence"
+msgstr "الترتيب"
+
+msgctxt "Advanced Workspace"
+msgid "Set the document type first"
+msgstr "اختر نوع المستند أولاً"
+
+msgctxt "Advanced Workspace"
+msgid "Shift Closing"
+msgstr "إغلاق الوردية"
+
+msgctxt "Advanced Workspace"
+msgid "Shift Opening"
+msgstr "فتح الوردية"
+
+msgctxt "Advanced Workspace"
+msgid "Show"
+msgstr "إظهار"
+
+msgctxt "Advanced Workspace Login"
+msgid "Show"
+msgstr "عرض"
+
+msgctxt "Advanced Workspace"
+msgid "Shown translated in the menu."
+msgstr "يظهر مترجمًا في القائمة."
+
+msgctxt "Advanced Workspace Login"
+msgid "Sign in and pick up where you left off."
+msgstr "سجّل دخولك وكمّل شغلك من حيث وقفت."
+
+msgctxt "Advanced Workspace Login"
+msgid "Small pieces, big losses"
+msgstr "قطع صغيرة، وخسارتها كبيرة"
+
+msgctxt "Stock Entry Detail"
+msgid "Source Warehouse"
+msgstr "من مخزن"
+
+msgctxt "Advanced Workspace"
+msgid "Statistic Filters"
+msgstr "فلاتر الإحصائية"
+
+msgctxt "Advanced Workspace"
+msgid "Statistics"
+msgstr "الإحصائيات"
+
+msgctxt "Advanced Workspace Module"
+msgid "Statistics"
+msgstr "الإحصائيات"
+
+msgctxt "Advanced Workspace"
+msgid "Status"
+msgstr "الحالة"
+
+msgctxt "Advanced Workspace Login"
+msgid "Still photographing invoices to send them?"
+msgstr "تصوّر الفاتورة وترسلها بيدك؟"
+
+msgctxt "Advanced Workspace"
+msgid "Stock"
+msgstr "الرصيد المخزني"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Balance"
+msgstr "رصيد المخزون"
+
+msgctxt "Purchase Invoice"
+msgid "Stock Details"
+msgstr "تفاصيل المخزون"
+
+msgctxt "Sales Invoice"
+msgid "Stock Details"
+msgstr "تفاصيل المخزون"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Entries"
+msgstr "الحركات المخزنية"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Entry"
+msgstr "حركة مخزنية"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Ledger"
+msgstr "دفتر المخزون"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Reconciliation"
+msgstr "تسوية المخزون"
+
+msgctxt "Advanced Workspace"
+msgid "Stock Summary"
+msgstr "قائمة مختصرة للمخزون"
+
+msgctxt "Advanced Workspace"
+msgid "Submitted"
+msgstr "معتمد"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Sum"
+msgstr "مجموع"
+
+msgctxt "Advanced Workspace Stat"
+msgid "Sum Of"
+msgstr "مجموع حقل"
+
+msgctxt "Advanced Workspace Login"
+msgid "Supermarkets"
+msgstr "السوبرماركت"
+
+msgctxt "Purchase Invoice"
+msgid "Supplier"
+msgstr "المورد"
+
+msgctxt "Purchase Order"
+msgid "Supplier"
+msgstr "المورد"
+
+msgctxt "Purchase Receipt"
+msgid "Supplier"
+msgstr "المورد"
+
+msgctxt "Advanced Workspace"
+msgid "Supplier Payables"
+msgstr "مستحقات الموردين"
+
+msgctxt "Advanced Workspace"
+msgid "Suppliers"
+msgstr "الموردون"
+
+msgctxt "Advanced Workspace"
+msgid "Support"
+msgstr "الدعم الفني"
+
+msgctxt "Advanced Workspace Login"
+msgid "Tailoring"
+msgstr "تفصيل الملابس"
+
+msgctxt "Material Request Item"
+msgid "Target Warehouse"
+msgstr "إلى مخزن"
+
+msgctxt "Stock Entry Detail"
+msgid "Target Warehouse"
+msgstr "إلى مخزن"
+
+msgctxt "Advanced Workspace"
+msgid "Tasks"
+msgstr "المهام"
+
+# Purchase Invoice, Payment Entry and Stock Entry, worded as the Sales Invoice
+# layout is
+msgctxt "Purchase Invoice"
+msgid "Tax Details"
+msgstr "تفاصيل الضريبة"
+
+msgctxt "Sales Invoice"
+msgid "Tax Details"
+msgstr "تفاصيل الضريبة"
+
+msgctxt "Advanced Workspace Login"
+msgid "The customer asks: where's my order?"
+msgstr "الزبونة تسأل: وين وصل طلبي؟"
+
+msgctxt "Advanced Workspace"
+msgid "The dates work once the server restarts."
+msgstr "تعمل التواريخ بعد إعادة تشغيل الخادم."
+
+msgctxt "Advanced Workspace"
+msgid "The menu is saved."
+msgstr "تم حفظ القائمة."
+
+msgctxt "Advanced Workspace"
+msgid "The period before"
+msgstr "الفترة السابقة"
+
+msgctxt "Advanced Workspace"
+msgid "The workspace could not load. Reload the page."
+msgstr "تعذر تحميل مساحة العمل. أعد تحميل الصفحة."
+
+msgctxt "Advanced Workspace"
+msgid "Theme"
+msgstr "المظهر"
+
+msgctxt "Advanced Workspace"
+msgid "This module has no statistics."
+msgstr "لا توجد إحصائيات لهذا المديول."
+
+msgctxt "Advanced Workspace"
+msgid "This month"
+msgstr "هذا الشهر"
+
+msgctxt "Advanced Workspace"
+msgid "Timesheets"
+msgstr "سجل ساعات العمل"
+
+msgctxt "Advanced Workspace"
+msgid "To"
+msgstr "إلى"
+
+msgctxt "Advanced Workspace"
+msgid "Today"
+msgstr "اليوم"
+
+msgctxt "Delivery Note"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Purchase Invoice"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Purchase Order"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Purchase Receipt"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Sales Invoice"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Sales Order"
+msgid "Total"
+msgstr "الإجمالي"
+
+msgctxt "Advanced Workspace"
+msgid "Total Expenses"
+msgstr "إجمالي النفقات"
+
+msgctxt "Advanced Workspace"
+msgid "Total Income"
+msgstr "إجمالي الإيرادات"
+
+msgctxt "Advanced Workspace"
+msgid "Total Payments Made"
+msgstr "إجمالي المدفوعات الصادرة"
+
+msgctxt "Advanced Workspace"
+msgid "Total Payments Received"
+msgstr "إجمالي المدفوعات الواردة"
+
+msgctxt "Advanced Workspace"
+msgid "Total Purchase Invoices"
+msgstr "إجمالي الفواتير الواردة"
+
+msgctxt "Delivery Note"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Purchase Invoice"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Purchase Order"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Purchase Receipt"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Sales Invoice"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Sales Order"
+msgid "Total Quantity"
+msgstr "إجمالي الكمية"
+
+msgctxt "Advanced Workspace"
+msgid "Total Sales Invoices"
+msgstr "إجمالي الفواتير الصادرة"
+
+msgctxt "Delivery Note"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Purchase Invoice"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Purchase Order"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Purchase Receipt"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Sales Invoice"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Sales Order"
+msgid "Total Taxes and Charges"
+msgstr "مجموع الضرائب والرسوم"
+
+msgctxt "Material Request"
+msgid "Transaction Date"
+msgstr "التاريخ"
+
+msgctxt "Advanced Workspace"
+msgid "Tree"
+msgstr "شجرة"
+
+msgctxt "Advanced Workspace Item"
+msgid "Tree"
+msgstr "شجرة"
+
+msgctxt "Advanced Workspace"
+msgid "Trial Balance"
+msgstr "ميزان المراجعة"
+
+msgctxt "Advanced Workspace"
+msgid "Type"
+msgstr "النوع"
+
+msgctxt "Advanced Workspace Item"
+msgid "Type"
+msgstr "النوع"
+
+msgctxt "Delivery Note Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Material Request Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Purchase Invoice Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Purchase Order Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Sales Invoice Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Sales Order Item"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Stock Entry Detail"
+msgid "UOM"
+msgstr "وحدة القياس"
+
+msgctxt "Advanced Workspace"
+msgid "URL"
+msgstr "الرابط"
+
+msgctxt "Advanced Workspace Item"
+msgid "URL"
+msgstr "الرابط"
+
+msgid "Unknown item type: {0}"
+msgstr "نوع عنصر غير معروف: {0}"
+
+msgctxt "Advanced Workspace Role"
+msgid "User"
+msgstr "مستخدم"
+
+msgctxt "Advanced Workspace"
+msgid "User Permissions"
+msgstr "صلاحيات المستخدمين"
+
+msgctxt "Journal Entry Account"
+msgid "User Remark"
+msgstr "البيان"
+
+msgctxt "Advanced Workspace Module"
+msgid "User and Manager get the module's rights on its documents; View Only sees the module with the rights it already has."
+msgstr "المستخدم والمدير يأخذان صلاحيات المديول على مستنداته؛ وعرض فقط يرى المديول بصلاحياته الحالية."
+
+msgctxt "Advanced Workspace"
+msgid "Users"
+msgstr "المستخدمون"
+
+msgctxt "Advanced Workspace"
+msgid "Value"
+msgstr "القيمة"
+
+msgctxt "Advanced Workspace"
+msgid "View"
+msgstr "طريقة العرض"
+
+msgctxt "Advanced Workspace Role"
+msgid "View Only"
+msgstr "عرض فقط"
+
+msgctxt "Payment Entry"
+msgid "Voucher Details"
+msgstr "تفاصيل السند"
+
+msgctxt "Advanced Workspace"
+msgid "Waiting for you"
+msgstr "ما ينتظرك"
+
+msgctxt "Delivery Note Item"
+msgid "Warehouse"
+msgstr "المستودع"
+
+msgctxt "Stock Entry"
+msgid "Warehouse Addresses"
+msgstr "عناوين المخازن"
+
+msgctxt "Advanced Workspace"
+msgid "Warehouses"
+msgstr "المستودعات"
+
+msgctxt "Advanced Workspace Login"
+msgid "Warehouses"
+msgstr "المخازن"
+
+msgctxt "Advanced Workspace"
+msgid "Warranty Claims"
+msgstr "مطالبات الضمان"
+
+msgctxt "Advanced Workspace Login"
+msgid "Welcome"
+msgstr "أهلاً بك"
+
+msgctxt "Advanced Workspace Login"
+msgid "What did that product really cost you?"
+msgstr "كم كلّفك المنتج فعلاً؟"
+
+msgctxt "Advanced Workspace Item"
+msgid "What the module's roles may do with this document. Left empty: its User role edits and its Manager does everything. Edit: both edit. Edit and Submit: both edit and submit. Manager Edits: its User role reads, its Manager edits."
+msgstr "ما يستطيعه دورا الوحدة في هذا المستند. فارغ: دور المستخدم يعدّل والمدير له كل الصلاحيات. تعديل: الاثنان يعدّلان. تعديل واعتماد: الاثنان يعدّلان ويعتمدان. المدير يعدّل: دور المستخدم يقرأ فقط والمدير يعدّل وينشئ."
+
+msgctxt "Advanced Workspace Login"
+msgid "WhatsApp"
+msgstr "الواتساب"
+
+msgctxt "Advanced Workspace"
+msgid "When"
+msgstr "منذ"
+
+msgctxt "Advanced Workspace Login"
+msgid "Where are your reps right now?"
+msgstr "وين مناديبك الحين؟"
+
+msgctxt "Advanced Workspace"
+msgid "Work Order"
+msgstr "أمر عمل"
+
+msgctxt "Advanced Workspace"
+msgid "Work Orders"
+msgstr "أوامر العمل"
+
+msgctxt "Advanced Workspace"
+msgid "Workspace"
+msgstr "مساحة العمل"
 
 msgid "Workspace Access Manager"
 msgstr "مدير الوصول"
@@ -115,168 +2068,16 @@ msgid "Workspace Support User"
 msgstr "مستخدم الدعم الفني"
 
 msgctxt "Advanced Workspace"
-msgid "1 document"
-msgstr "مستند واحد"
+msgid "Year to date"
+msgstr "من بداية السنة"
 
 msgctxt "Advanced Workspace"
-msgid "2 documents"
-msgstr "مستندان"
-
-msgctxt "Advanced Workspace"
-msgid "Access Management"
-msgstr "إدارة الوصول"
-
-msgctxt "Advanced Workspace"
-msgid "Accounts"
-msgstr "إدارة الحسابات"
-
-msgctxt "Advanced Workspace"
-msgid "Accounts Payable"
-msgstr "الحسابات الدائنة"
-
-msgctxt "Advanced Workspace"
-msgid "Accounts Receivable"
-msgstr "الحسابات المدينة"
-
-msgctxt "Advanced Workspace"
-msgid "Active Employees"
-msgstr "الموظفون النشطون"
-
-msgctxt "Advanced Workspace"
-msgid "Active Users"
-msgstr "المستخدمون النشطون"
-
-msgctxt "Advanced Workspace"
-msgid "Additional Salary"
-msgstr "راتب إضافي"
-
-msgctxt "Advanced Workspace"
-msgid "All Issues"
-msgstr "كل البلاغات"
-
-msgctxt "Advanced Workspace"
-msgid "Amount"
-msgstr "القيمة"
-
-msgctxt "Advanced Workspace"
-msgid "Apply"
-msgstr "تطبيق"
-
-msgctxt "Advanced Workspace"
-msgid "Asset Categories"
-msgstr "فئات الأصول"
-
-msgctxt "Advanced Workspace"
-msgid "Asset Movements"
-msgstr "حركة الأصول"
-
-msgctxt "Advanced Workspace"
-msgid "Assets"
-msgstr "الأصول"
-
-msgctxt "Advanced Workspace"
-msgid "Attendance"
-msgstr "الحضور"
-
-msgctxt "Advanced Workspace"
-msgid "Attendance Records"
-msgstr "سجلات الحضور"
-
-msgctxt "Advanced Workspace"
-msgid "Balance Sheet"
-msgstr "قائمة المركز المالي"
-
-msgctxt "Advanced Workspace"
-msgid "Bank Accounts"
-msgstr "الحسابات البنكية"
-
-msgctxt "Advanced Workspace"
-msgid "Bill of Materials"
-msgstr "قائمة المواد"
-
-msgctxt "Advanced Workspace"
-msgid "Bills of Materials"
-msgstr "قوائم المواد"
-
-msgctxt "Advanced Workspace"
-msgid "Budget Variance"
-msgstr "انحراف الموازنة"
-
-msgctxt "Advanced Workspace"
-msgid "Budgets"
-msgstr "الموازنات"
-
-msgctxt "Advanced Workspace"
-msgid "Cancelled"
-msgstr "ملغى"
-
-msgctxt "Advanced Workspace"
-msgid "Cash and Bank Balance"
-msgstr "رصيد النقدية والبنوك"
-
-msgctxt "Advanced Workspace"
-msgid "Cash Flow"
-msgstr "التدفقات النقدية"
-
-msgctxt "Advanced Workspace"
-msgid "Chart of Accounts"
-msgstr "الشجرة المحاسبية"
-
-msgctxt "Advanced Workspace"
-msgid "Click the table to edit the filters"
-msgstr "اضغط على الجدول لتعديل الفلاتر"
-
-msgctxt "Advanced Workspace"
-msgid "Closing Shift"
-msgstr "وردية الإغلاق"
-
-msgctxt "Advanced Workspace"
-msgid "Company"
-msgstr "الشركة"
-
-msgctxt "Advanced Workspace"
-msgid "Condition"
-msgstr "الشرط"
-
-msgctxt "Advanced Workspace"
-msgid "Cost Centers"
-msgstr "مراكز التكلفة"
-
-msgctxt "Advanced Workspace"
-msgid "Could not load. Open the module again."
-msgstr "تعذر التحميل. أعد فتح المديول."
-
-msgctxt "Advanced Workspace"
-msgid "Customer Receivables"
-msgstr "مستحقات العملاء"
-
-msgctxt "Advanced Workspace"
-msgid "Customers"
-msgstr "العملاء"
-
-msgctxt "Advanced Workspace"
-msgid "Delivery Note"
-msgstr "إذن تسليم"
-
-msgctxt "Advanced Workspace"
-msgid "Delivery Notes"
-msgstr "أذونات التسليم"
-
-msgctxt "Advanced Workspace"
-msgid "Document"
-msgstr "المستند"
-
-msgctxt "Advanced Workspace"
-msgid "Documents"
-msgstr "المستندات"
+msgid "Yesterday"
+msgstr "أمس"
 
 msgctxt "Advanced Workspace"
 msgid "documents"
 msgstr "مستندات"
-
-msgctxt "Advanced Workspace"
-msgid "Documents made in this section show up here."
-msgstr "أول ما تسجّل مستندًا في هذا القسم يظهر هنا."
 
 msgctxt "Advanced Workspace"
 msgid "drafts"
@@ -291,1757 +2092,17 @@ msgid "due within 7 days"
 msgstr "تستحق خلال ٧ أيام"
 
 msgctxt "Advanced Workspace"
-msgid "Employees"
-msgstr "الموظفون"
-
-msgctxt "Advanced Workspace"
-msgid "Expense Claim"
-msgstr "مطالبة مصروف"
-
-msgctxt "Advanced Workspace"
-msgid "Expense Claims"
-msgstr "مطالبات المصروفات"
-
-msgctxt "Advanced Workspace"
-msgid "Field"
-msgstr "الحقل"
-
-msgctxt "Advanced Workspace"
-msgid "Filters"
-msgstr "الفلاتر"
-
-msgctxt "Advanced Workspace"
-msgid "Financial Management"
-msgstr "الإدارة المالية"
-
-msgctxt "Advanced Workspace"
-msgid "Fixed Asset Register"
-msgstr "سجل الأصول الثابتة"
-
-msgctxt "Advanced Workspace"
-msgid "Fixed Assets"
-msgstr "الأصول الثابتة"
-
-msgctxt "Advanced Workspace"
-msgid "Full Screen"
-msgstr "ملء الشاشة"
-
-msgctxt "Advanced Workspace"
-msgid "General Ledger"
-msgstr "دفتر الأستاذ العام"
-
-msgctxt "Advanced Workspace"
-msgid "Holiday Lists"
-msgstr "قوائم العطلات"
-
-msgctxt "Advanced Workspace"
-msgid "Home"
-msgstr "الرئيسية"
-
-msgctxt "Advanced Workspace"
-msgid "Human Resources"
-msgstr "الموارد البشرية"
-
-msgctxt "Advanced Workspace"
-msgid "Income Statement"
-msgstr "قائمة الدخل"
-
-msgctxt "Advanced Workspace"
-msgid "Issues"
-msgstr "البلاغات"
-
-msgctxt "Advanced Workspace"
-msgid "Items"
-msgstr "الأصناف"
-
-msgctxt "Advanced Workspace"
-msgid "Job Card"
-msgstr "بطاقة عمل"
-
-msgctxt "Advanced Workspace"
-msgid "Journal Entries"
-msgstr "القيود اليومية"
-
-msgctxt "Advanced Workspace"
-msgid "Last month"
-msgstr "الشهر الماضي"
-
-msgctxt "Advanced Workspace"
-msgid "Latest documents"
-msgstr "آخر المستندات"
-
-msgctxt "Advanced Workspace"
-msgid "Lead Details"
-msgstr "تفاصيل العملاء المحتملين"
-
-msgctxt "Advanced Workspace"
-msgid "Leads"
-msgstr "العملاء المحتملون"
-
-msgctxt "Advanced Workspace"
-msgid "Leads and Opportunities"
-msgstr "إدارة العملاء المحتملين"
-
-msgctxt "Advanced Workspace"
-msgid "Leave Application"
-msgstr "طلب إجازة"
-
-msgctxt "Advanced Workspace"
-msgid "Leave Applications"
-msgstr "طلبات الإجازة"
-
-msgctxt "Advanced Workspace"
-msgid "Leave Balances"
-msgstr "أرصدة الإجازات"
-
-msgctxt "Advanced Workspace"
-msgid "Link"
-msgstr "رابط"
-
-msgctxt "Advanced Workspace"
-msgid "Loading"
-msgstr "جارٍ التحميل"
-
-msgctxt "Advanced Workspace"
-msgid "Main Menu"
-msgstr "القائمة الرئيسية"
-
-msgctxt "Advanced Workspace"
-msgid "Manufacturing"
-msgstr "التصنيع"
-
-msgctxt "Advanced Workspace"
-msgid "Material Request"
-msgstr "طلب مواد"
-
-msgctxt "Advanced Workspace"
-msgid "Material Requests"
-msgstr "طلبات المواد"
-
-msgctxt "Advanced Workspace"
-msgid "Menu"
-msgstr "القائمة"
-
-msgctxt "Advanced Workspace"
-msgid "Menu Settings"
-msgstr "إعدادات القائمة"
-
-msgctxt "Advanced Workspace"
-msgid "Modules"
-msgstr "المديولات"
-
-msgctxt "Advanced Workspace"
-msgid "Monthly Attendance"
-msgstr "كشف الحضور الشهري"
-
-msgctxt "Advanced Workspace"
-msgid "My Account"
-msgstr "حسابي"
-
-msgctxt "Advanced Workspace"
 msgid "need action"
 msgstr "بانتظار إجراء"
-
-msgctxt "Advanced Workspace"
-msgid "Net Pay"
-msgstr "صافي الرواتب"
-
-msgctxt "Advanced Workspace"
-msgid "Net Profit"
-msgstr "صافي الربح"
-
-msgctxt "Advanced Workspace"
-msgid "New"
-msgstr "جديد"
 
 msgctxt "Advanced Workspace"
 msgid "newest"
 msgstr "أحدثها"
 
 msgctxt "Advanced Workspace"
-msgid "No documents yet"
-msgstr "لا توجد مستندات بعد"
-
-msgctxt "Advanced Workspace"
-msgid "No documents yet."
-msgstr "لا توجد مستندات بعد."
-
-msgctxt "Advanced Workspace"
-msgid "No filters. Click to add them."
-msgstr "بدون فلاتر. اضغط لإضافتها"
-
-msgctxt "Advanced Workspace"
-msgid "No modules are assigned to your account. Ask your administrator for a role."
-msgstr "لا توجد مديولات مخصصة لحسابك. اطلب من مدير النظام إسناد دور لك."
-
-msgctxt "Advanced Workspace"
-msgid "Non Conformance"
-msgstr "عدم المطابقة"
-
-msgctxt "Advanced Workspace"
-msgid "Nothing is waiting for you"
-msgstr "لا شيء ينتظرك الآن"
-
-msgctxt "Advanced Workspace"
-msgid "Nothing new this month"
-msgstr "لا جديد هذا الشهر"
-
-msgctxt "Advanced Workspace"
-msgid "Nothing yet"
-msgstr "لا شيء بعد"
-
-msgctxt "Advanced Workspace"
-msgid "Notifications"
-msgstr "التنبيهات"
-
-msgctxt "Advanced Workspace"
-msgid "Open Issues"
-msgstr "البلاغات المفتوحة"
-
-msgctxt "Advanced Workspace"
-msgid "Open Point of Sale"
-msgstr "فتح نقطة البيع"
-
-msgctxt "Advanced Workspace"
-msgid "Open Projects"
-msgstr "المشاريع المفتوحة"
-
-msgctxt "Advanced Workspace"
-msgid "Open Tasks"
-msgstr "المهام المفتوحة"
-
-msgctxt "Advanced Workspace"
-msgid "Opening Shift"
-msgstr "وردية الفتح"
-
-msgctxt "Advanced Workspace"
-msgid "Opportunities"
-msgstr "الفرص"
-
-msgctxt "Advanced Workspace"
 msgid "overdue"
 msgstr "متأخرة السداد"
-
-msgctxt "Advanced Workspace"
-msgid "Overview"
-msgstr "نظرة عامة"
-
-msgctxt "Advanced Workspace"
-msgid "Page"
-msgstr "صفحة"
-
-msgctxt "Advanced Workspace"
-msgid "Party"
-msgstr "الطرف"
-
-msgctxt "Advanced Workspace"
-msgid "Payment Entries"
-msgstr "سندات الصرف والقبض"
-
-msgctxt "Advanced Workspace"
-msgid "Payment Entry"
-msgstr "سند نقدي"
-
-msgctxt "Advanced Workspace"
-msgid "Payroll"
-msgstr "الرواتب"
-
-msgctxt "Advanced Workspace"
-msgid "Payroll Entry"
-msgstr "مسير الرواتب"
-
-msgctxt "Advanced Workspace"
-msgid "Point of Sale"
-msgstr "نقاط البيع"
-
-msgctxt "Advanced Workspace"
-msgid "POS Invoice"
-msgstr "فاتورة نقطة البيع"
-
-msgctxt "Advanced Workspace"
-msgid "POS Invoices"
-msgstr "فواتير نقاط البيع"
-
-msgctxt "Advanced Workspace"
-msgid "POS Profiles"
-msgstr "ملفات نقاط البيع"
-
-msgctxt "Advanced Workspace"
-msgid "Production Analytics"
-msgstr "تحليل الإنتاج"
-
-msgctxt "Advanced Workspace"
-msgid "Production Plan"
-msgstr "خطة الإنتاج"
-
-msgctxt "Advanced Workspace"
-msgid "Project Management"
-msgstr "إدارة المشاريع"
-
-msgctxt "Advanced Workspace"
-msgid "Project Summary"
-msgstr "ملخص المشاريع"
-
-msgctxt "Advanced Workspace"
-msgid "Projects"
-msgstr "المشاريع"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Analytics"
-msgstr "تحليل المشتريات"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Invoice"
-msgstr "فاتورة مشتريات"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Invoices"
-msgstr "فواتير المشتريات"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Order"
-msgstr "أمر شراء"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Orders"
-msgstr "أوامر الشراء"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Receipt"
-msgstr "إيصال استلام"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Receipts"
-msgstr "إيصالات الاستلام"
-
-msgctxt "Advanced Workspace"
-msgid "Purchase Register"
-msgstr "سجل المشتريات"
-
-msgctxt "Advanced Workspace"
-msgid "Purchasing"
-msgstr "إدارة المشتريات"
-
-msgctxt "Advanced Workspace"
-msgid "Quality"
-msgstr "الجودة"
-
-msgctxt "Advanced Workspace"
-msgid "Quality Inspection"
-msgstr "فحص الجودة"
-
-msgctxt "Advanced Workspace"
-msgid "Quality Inspections"
-msgstr "فحوصات الجودة"
-
-msgctxt "Advanced Workspace"
-msgid "Quotation"
-msgstr "عرض سعر"
-
-msgctxt "Advanced Workspace"
-msgid "Quotations"
-msgstr "عروض الأسعار"
-
-msgctxt "Advanced Workspace"
-msgid "Refresh"
-msgstr "تحديث"
-
-msgctxt "Advanced Workspace"
-msgid "Report"
-msgstr "تقرير"
-
-msgctxt "Advanced Workspace"
-msgid "Reports and pages"
-msgstr "التقارير والصفحات"
-
-msgctxt "Advanced Workspace"
-msgid "Role Profiles"
-msgstr "ملفات الأدوار"
-
-msgctxt "Advanced Workspace"
-msgid "Salary Assignment"
-msgstr "تعيين هيكل الراتب"
-
-msgctxt "Advanced Workspace"
-msgid "Salary Register"
-msgstr "سجل الرواتب"
-
-msgctxt "Advanced Workspace"
-msgid "Salary Slip"
-msgstr "قسيمة الراتب"
-
-msgctxt "Advanced Workspace"
-msgid "Salary Slips"
-msgstr "قسائم الرواتب"
-
-msgctxt "Advanced Workspace"
-msgid "Salary Structure"
-msgstr "هيكل الراتب"
-
-msgctxt "Advanced Workspace"
-msgid "Sales"
-msgstr "إدارة المبيعات"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Analytics"
-msgstr "تحليل المبيعات"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Invoice"
-msgstr "فاتورة مبيعات"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Invoices"
-msgstr "فواتير المبيعات"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Order"
-msgstr "أمر بيع"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Orders"
-msgstr "أوامر البيع"
-
-msgctxt "Advanced Workspace"
-msgid "Sales Register"
-msgstr "سجل المبيعات"
-
-msgctxt "Advanced Workspace"
-msgid "Saved"
-msgstr "محفوظ"
-
-msgctxt "Advanced Workspace"
-msgid "Search"
-msgstr "بحث"
-
-msgctxt "Advanced Workspace"
-msgid "Set the document type first"
-msgstr "اختر نوع المستند أولاً"
-
-msgctxt "Advanced Workspace"
-msgid "Shift Closing"
-msgstr "إغلاق الوردية"
-
-msgctxt "Advanced Workspace"
-msgid "Shift Opening"
-msgstr "فتح الوردية"
-
-msgctxt "Advanced Workspace"
-msgid "Statistic Filters"
-msgstr "فلاتر الإحصائية"
-
-msgctxt "Advanced Workspace"
-msgid "Statistics"
-msgstr "الإحصائيات"
-
-msgctxt "Advanced Workspace"
-msgid "Status"
-msgstr "الحالة"
-
-msgctxt "Advanced Workspace"
-msgid "Stock"
-msgstr "الرصيد المخزني"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Balance"
-msgstr "رصيد المخزون"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Entries"
-msgstr "الحركات المخزنية"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Entry"
-msgstr "حركة مخزنية"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Ledger"
-msgstr "دفتر المخزون"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Reconciliation"
-msgstr "تسوية المخزون"
-
-msgctxt "Advanced Workspace"
-msgid "Stock Summary"
-msgstr "قائمة مختصرة للمخزون"
-
-msgctxt "Advanced Workspace"
-msgid "Submitted"
-msgstr "معتمد"
-
-msgctxt "Advanced Workspace"
-msgid "Supplier Payables"
-msgstr "مستحقات الموردين"
-
-msgctxt "Advanced Workspace"
-msgid "Suppliers"
-msgstr "الموردون"
-
-msgctxt "Advanced Workspace"
-msgid "Support"
-msgstr "الدعم الفني"
-
-msgctxt "Advanced Workspace"
-msgid "Tasks"
-msgstr "المهام"
-
-msgctxt "Advanced Workspace"
-msgid "The workspace could not load. Reload the page."
-msgstr "تعذر تحميل مساحة العمل. أعد تحميل الصفحة."
-
-msgctxt "Advanced Workspace"
-msgid "Theme"
-msgstr "المظهر"
-
-msgctxt "Advanced Workspace"
-msgid "This module has no statistics."
-msgstr "لا توجد إحصائيات لهذا المديول."
-
-msgctxt "Advanced Workspace"
-msgid "This month"
-msgstr "هذا الشهر"
-
-msgctxt "Advanced Workspace"
-msgid "Timesheets"
-msgstr "سجل ساعات العمل"
-
-msgctxt "Advanced Workspace"
-msgid "Today"
-msgstr "اليوم"
-
-msgctxt "Advanced Workspace"
-msgid "Total Expenses"
-msgstr "إجمالي النفقات"
-
-msgctxt "Advanced Workspace"
-msgid "Total Income"
-msgstr "إجمالي الإيرادات"
-
-msgctxt "Advanced Workspace"
-msgid "Total Payments Made"
-msgstr "إجمالي المدفوعات الصادرة"
-
-msgctxt "Advanced Workspace"
-msgid "Total Payments Received"
-msgstr "إجمالي المدفوعات الواردة"
-
-msgctxt "Advanced Workspace"
-msgid "Total Purchase Invoices"
-msgstr "إجمالي الفواتير الواردة"
-
-msgctxt "Advanced Workspace"
-msgid "Total Sales Invoices"
-msgstr "إجمالي الفواتير الصادرة"
-
-msgctxt "Advanced Workspace"
-msgid "Tree"
-msgstr "شجرة"
-
-msgctxt "Advanced Workspace"
-msgid "Trial Balance"
-msgstr "ميزان المراجعة"
-
-msgctxt "Advanced Workspace"
-msgid "User Permissions"
-msgstr "صلاحيات المستخدمين"
-
-msgctxt "Advanced Workspace"
-msgid "Users"
-msgstr "المستخدمون"
-
-msgctxt "Advanced Workspace"
-msgid "Value"
-msgstr "القيمة"
-
-msgctxt "Advanced Workspace"
-msgid "Waiting for you"
-msgstr "ما ينتظرك"
-
-msgctxt "Advanced Workspace"
-msgid "Warehouses"
-msgstr "المستودعات"
-
-msgctxt "Advanced Workspace"
-msgid "Warranty Claims"
-msgstr "مطالبات الضمان"
-
-msgctxt "Advanced Workspace"
-msgid "When"
-msgstr "منذ"
-
-msgctxt "Advanced Workspace"
-msgid "Work Order"
-msgstr "أمر عمل"
-
-msgctxt "Advanced Workspace"
-msgid "Work Orders"
-msgstr "أوامر العمل"
-
-msgctxt "Advanced Workspace"
-msgid "Workspace"
-msgstr "مساحة العمل"
-
-msgctxt "Advanced Workspace"
-msgid "Year to date"
-msgstr "من بداية السنة"
-
-msgctxt "Advanced Workspace"
-msgid "Yesterday"
-msgstr "أمس"
-
-msgctxt "Advanced Workspace Item"
-msgid "DocType"
-msgstr "مستند"
-
-msgctxt "Advanced Workspace Item"
-msgid "DocType View"
-msgstr "طريقة العرض"
-
-msgctxt "Advanced Workspace Item"
-msgid "Enabled"
-msgstr "مفعل"
-
-msgctxt "Advanced Workspace Item"
-msgid "Label"
-msgstr "الاسم"
-
-msgctxt "Advanced Workspace Item"
-msgid "Link To"
-msgstr "مرتبط بـ"
-
-msgctxt "Advanced Workspace Item"
-msgid "List"
-msgstr "قائمة"
-
-msgctxt "Advanced Workspace Item"
-msgid "Page"
-msgstr "صفحة"
-
-msgctxt "Advanced Workspace Item"
-msgid "Report"
-msgstr "تقرير"
-
-msgctxt "Advanced Workspace Item"
-msgid "Tree"
-msgstr "شجرة"
-
-msgctxt "Advanced Workspace Item"
-msgid "Type"
-msgstr "النوع"
-
-msgctxt "Advanced Workspace Item"
-msgid "URL"
-msgstr "الرابط"
-
-msgctxt "Advanced Workspace Login"
-msgid "A bill of materials for every product, and work orders that draw the materials and work out the true cost of everything off the line."
-msgstr "قائمة مواد لكل منتج، وأوامر تشغيل تصرف الخامات وتحسب التكلفة الحقيقية لكل اللي يطلع من الخط."
-
-msgctxt "Advanced Workspace Login"
-msgid "A lead asked and nobody called back?"
-msgstr "عميل سأل وما أحد رجع له؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "Accessories"
-msgstr "الإكسسوارات"
-
-msgctxt "Advanced Workspace Login"
-msgid "All rights reserved."
-msgstr "جميع الحقوق محفوظة."
-
-msgctxt "Advanced Workspace Login"
-msgid "Attendance, leave and payroll in one place, and staff check in and ask for leave from their phones. Goodbye to spreadsheets and paper."
-msgstr "الحضور والإجازات والرواتب في مكان واحد، والموظف يسجّل حضوره ويطلب إجازته من جواله. ودّع الجداول والورق."
-
-msgctxt "Advanced Workspace Login"
-msgid "Clothing"
-msgstr "الملابس"
-
-msgctxt "Advanced Workspace Login"
-msgid "CRM"
-msgstr "إدارة العملاء CRM"
-
-msgctxt "Advanced Workspace Login"
-msgid "Don't leave customers waiting at the till. The point of sale keeps going offline and uploads every invoice once the connection is back."
-msgstr "لا تخلّي الزبون واقف عند الكاشير. نقطة البيع تكمّل بدون نت، وأول ما يرجع ترفع كل الفواتير لحالها."
-
-msgctxt "Advanced Workspace Login"
-msgid "Every item's balance in every warehouse, and every transfer recorded step by step. What's on screen is what's on the shelf."
-msgstr "رصيد كل صنف في كل مستودع، وكل تحويل بينها مسجّل خطوة بخطوة. اللي على الشاشة هو اللي على الرف."
-
-msgctxt "Advanced Workspace Login"
-msgid "Every lead and every deal in its place, and you know who needs a follow-up today. Don't let an opportunity go to someone else."
-msgstr "كل عميل محتمل وكل صفقة في مكانها، وتعرف مين لازم تتابع اليوم. لا تخلّي فرصة تروح لغيرك."
-
-msgctxt "Advanced Workspace Login"
-msgid "Every piece with its barcode and price, and how many are left in each branch without counting by hand."
-msgstr "كل قطعة بباركودها وسعرها، وتعرف كم باقي منها في كل فرع بدون ما تعدّها بيدك."
-
-msgctxt "Advanced Workspace Login"
-msgid "Every style with its sizes and colours, every piece with its barcode. See what's left of each size in a second, and print price tags yourself."
-msgstr "كل موديل بمقاساته وألوانه، ولكل قطعة باركود. تعرف وش باقي من كل مقاس بثانية، وملصقات الأسعار تطبعها بنفسك."
-
-msgctxt "Advanced Workspace Login"
-msgid "Good evening"
-msgstr "مساء الخير"
-
-msgctxt "Advanced Workspace Login"
-msgid "Good morning"
-msgstr "صباح الخير"
-
-msgctxt "Advanced Workspace Login"
-msgid "Human resources"
-msgstr "الموارد البشرية"
-
-msgctxt "Advanced Workspace Login"
-msgid "Hunting for a size while the customer waits?"
-msgstr "تدوّر المقاس والزبون ينتظر؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "In stock on screen, empty on the shelf?"
-msgstr "النظام يقول موجود والرف فاضي؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "Internet down? Sales don't stop"
-msgstr "النت فصل؟ البيع ما يوقف"
-
-msgctxt "Advanced Workspace Login"
-msgid "Let the system send it for you: the moment you approve an invoice, the system sends it to your customer on WhatsApp as a PDF, and its key alerts reach your phone."
-msgstr "خلّ النظام يرسلها عنك: أول ما تعتمد الفاتورة، النظام يرسلها لعميلك على الواتساب PDF، وتنبيهاته المهمة توصل لجوالك."
-
-msgctxt "Advanced Workspace Login"
-msgid "Long queue, annoyed customers?"
-msgstr "الطابور طويل والزبون متضايق؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "Manufacturing"
-msgstr "التصنيع"
-
-msgctxt "Advanced Workspace Login"
-msgid "Measurements kept from the first visit, every order split into pieces you can follow to delivery, and tailors' piece rates worked out for you."
-msgstr "المقاسات محفوظة من أول زيارة، وكل طلب مقسوم قطع تعرف وين وصلت لين التسليم. وأجور الخياطين بالقطعة تنحسب لحالها."
-
-msgctxt "Advanced Workspace Login"
-msgid "Month end, and payroll again?"
-msgstr "آخر الشهر وهمّ الرواتب؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "MYSYS"
-msgstr "نظامي"
-
-msgctxt "Advanced Workspace Login"
-msgid "Orders print in the kitchen the moment they're saved, each station on its own printer. No lost tickets, no mix-ups."
-msgstr "الطلب ينطبع في المطبخ أول ما ينحفظ، وكل قسم تطلع أصنافه على طابعته. لا ورق يضيع ولا لخبطة."
-
-msgctxt "Advanced Workspace Login"
-msgid "Point of sale"
-msgstr "نقطة البيع"
-
-msgctxt "Advanced Workspace Login"
-msgid "Reps take orders, invoice and collect at the customer's door, and every visit is logged with its location. You know what happened without leaving your desk."
-msgstr "المندوب يطلب ويفوتر ويحصّل من عند العميل، وكل زيارة تتسجّل بموقعها. تعرف وش صار وأنت بمكانك."
-
-msgctxt "Advanced Workspace Login"
-msgid "Restaurants"
-msgstr "المطاعم"
-
-msgctxt "Advanced Workspace Login"
-msgid "Routes and reps"
-msgstr "خطوط السير والمندوبين"
-
-msgctxt "Advanced Workspace Login"
-msgid "Rush hour, and no order gets lost"
-msgstr "وقت الزحمة، ولا طلب يضيع"
-
-msgctxt "Advanced Workspace Login"
-msgid "Scale barcodes carry the weight and the price, and offers apply to the bill with no maths. The queue keeps moving."
-msgstr "باركود الميزان يقرأ الوزن والسعر لحاله، والعروض تنطبق على الفاتورة بدون حسبة. والطابور يمشي."
-
-msgctxt "Advanced Workspace Login"
-msgid "Show"
-msgstr "عرض"
-
-msgctxt "Advanced Workspace Login"
-msgid "Sign in and pick up where you left off."
-msgstr "سجّل دخولك وكمّل شغلك من حيث وقفت."
-
-msgctxt "Advanced Workspace Login"
-msgid "Small pieces, big losses"
-msgstr "قطع صغيرة، وخسارتها كبيرة"
-
-msgctxt "Advanced Workspace Login"
-msgid "Still photographing invoices to send them?"
-msgstr "تصوّر الفاتورة وترسلها بيدك؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "Supermarkets"
-msgstr "السوبرماركت"
-
-msgctxt "Advanced Workspace Login"
-msgid "Tailoring"
-msgstr "تفصيل الملابس"
-
-msgctxt "Advanced Workspace Login"
-msgid "The customer asks: where's my order?"
-msgstr "الزبونة تسأل: وين وصل طلبي؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "Warehouses"
-msgstr "المخازن"
-
-msgctxt "Advanced Workspace Login"
-msgid "Welcome"
-msgstr "أهلاً بك"
-
-msgctxt "Advanced Workspace Login"
-msgid "What did that product really cost you?"
-msgstr "كم كلّفك المنتج فعلاً؟"
-
-msgctxt "Advanced Workspace Login"
-msgid "WhatsApp"
-msgstr "الواتساب"
-
-msgctxt "Advanced Workspace Login"
-msgid "Where are your reps right now?"
-msgstr "وين مناديبك الحين؟"
-
-msgctxt "Advanced Workspace Module"
-msgid "Documents Needing Read Access (one per line)"
-msgstr "مستندات تحتاج صلاحية قراءة (سطر لكل مستند)"
-
-msgctxt "Advanced Workspace Module"
-msgid "Enabled"
-msgstr "مفعل"
-
-msgctxt "Advanced Workspace Module"
-msgid "Icon"
-msgstr "الأيقونة"
-
-msgctxt "Advanced Workspace Module"
-msgid "Key"
-msgstr "المعرّف"
-
-msgctxt "Advanced Workspace Module"
-msgid "Label"
-msgstr "الاسم"
-
-msgctxt "Advanced Workspace Module"
-msgid "Linked Documents"
-msgstr "مستندات مرتبطة"
-
-msgctxt "Advanced Workspace Module"
-msgid "Menu Items"
-msgstr "عناصر القائمة"
-
-msgctxt "Advanced Workspace Module"
-msgid "Opens First Item Directly"
-msgstr "يفتح العنصر الأول مباشرة"
-
-msgctxt "Advanced Workspace Module"
-msgid "Read Only for Module Roles"
-msgstr "قراءة فقط لأدوار المديول"
-
-msgctxt "Advanced Workspace Module"
-msgid "Roles"
-msgstr "الأدوار"
-
-msgctxt "Advanced Workspace Module"
-msgid "Sequence"
-msgstr "الترتيب"
-
-msgctxt "Advanced Workspace Module"
-msgid "Statistics"
-msgstr "الإحصائيات"
-
-msgctxt "Advanced Workspace Module"
-msgid "User and Manager get the module's rights on its documents; View Only sees the module with the rights it already has."
-msgstr "المستخدم والمدير يأخذان صلاحيات المديول على مستنداته؛ وعرض فقط يرى المديول بصلاحياته الحالية."
-
-msgctxt "Advanced Workspace Role"
-msgid "Access"
-msgstr "الصلاحية"
-
-msgctxt "Advanced Workspace Role"
-msgid "Manager"
-msgstr "مدير"
-
-msgctxt "Advanced Workspace Role"
-msgid "Role"
-msgstr "الدور"
-
-msgctxt "Advanced Workspace Role"
-msgid "User"
-msgstr "مستخدم"
-
-msgctxt "Advanced Workspace Role"
-msgid "View Only"
-msgstr "عرض فقط"
-
-msgctxt "Advanced Workspace Settings"
-msgid "Documents Every Role Reads (one per line)"
-msgstr "مستندات يقرؤها كل دور (سطر لكل مستند)"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Calculation"
-msgstr "الحساب"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Cash"
-msgstr "النقدية والبنوك"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Count"
-msgstr "عدد"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Date Field"
-msgstr "حقل التاريخ"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Document Type"
-msgstr "نوع المستند"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Expense"
-msgstr "المصروفات"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Filters"
-msgstr "الفلاتر"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Income"
-msgstr "الإيرادات"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Label"
-msgstr "الاسم"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Leave empty for a figure with no period, such as what customers owe now."
-msgstr "اتركه فارغًا لرقم بلا فترة، مثل ما على العملاء الآن."
-
-msgctxt "Advanced Workspace Stat"
-msgid "Ledger"
-msgstr "الأستاذ العام"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Ledger Line"
-msgstr "بند الأستاذ العام"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Net"
-msgstr "صافي الربح"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Sum"
-msgstr "مجموع"
-
-msgctxt "Advanced Workspace Stat"
-msgid "Sum Of"
-msgstr "مجموع حقل"
-
-msgctxt "Advanced Workspace Module"
-msgid "Details"
-msgstr "التفاصيل"
-
-msgctxt "Advanced Workspace Module"
-msgid "Access"
-msgstr "الصلاحيات"
-
-# Frappe 16.5x's sign-in link, which its own catalogue leaves empty
-msgid "Forgot password?"
-msgstr "نسيت كلمة المرور؟"
-
-msgid "Form Layout"
-msgstr "تنسيق النماذج"
-
-msgctxt "Sales Invoice"
-msgid "Tax Details"
-msgstr "تفاصيل الضريبة"
-
-msgctxt "Sales Invoice"
-msgid "Invoice Details"
-msgstr "تفاصيل الفاتورة"
-
-msgctxt "Sales Invoice"
-msgid "Stock Details"
-msgstr "تفاصيل المخزون"
-
-# Sales Invoice, worded as the reference layout words it
-msgctxt "Sales Invoice"
-msgid "Posting Date"
-msgstr "التاريخ"
-
-msgctxt "Sales Invoice"
-msgid "Include Payment (POS)"
-msgstr "تضمين الدفع (نقاط البيع)"
-
-msgctxt "Sales Invoice"
-msgid "Is Return (Credit Note)"
-msgstr "هل هو مرتجع (مذكرة ائتمانية)"
-
-msgctxt "Sales Invoice"
-msgid "Remarks"
-msgstr "ملاحظات"
-
-msgctxt "Sales Invoice"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Sales Invoice"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Sales Invoice"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Sales Invoice"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Sales Invoice"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Sales Invoice"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Sales Invoice"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Sales Invoice"
-msgid "Outstanding Amount"
-msgstr "المبلغ المستحق"
-
-msgctxt "Sales Invoice"
-msgid "POS Profile"
-msgstr "ملف نقطة البيع"
-
-msgctxt "Sales Invoice"
-msgid "Change Amount"
-msgstr "المبلغ المتبقي للزبون"
-
-msgctxt "Sales Invoice"
-msgid "Paid Amount"
-msgstr "المبلغ المدفوع"
-
-msgctxt "Sales Invoice"
-msgid "Sales Invoice Payment"
-msgstr "دفع فاتورة المبيعات"
-
-msgctxt "Sales Invoice"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Sales Invoice"
-msgid "Customer"
-msgstr "العميل"
-
-msgctxt "Sales Invoice Item"
-msgid "Item"
-msgstr "الصنف"
-
-msgctxt "Sales Invoice Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Sales Invoice Item"
-msgid "Quantity"
-msgstr "الكمية"
-
-msgctxt "Sales Invoice Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Sales Invoice Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Sales Invoice Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Sales Invoice Item"
-msgid "Qty (Warehouse)"
-msgstr "الكمية المتاحة في المستودع"
-
-msgctxt "Sales Invoice Payment"
-msgid "Mode of Payment"
-msgstr "طريقة الدفع"
-
-msgctxt "Sales Invoice Payment"
-msgid "Amount"
-msgstr "المبلغ"
-
-# Purchase Invoice, Payment Entry and Stock Entry, worded as the Sales Invoice layout is
-msgctxt "Purchase Invoice"
-msgid "Tax Details"
-msgstr "تفاصيل الضريبة"
-
-msgctxt "Purchase Invoice"
-msgid "Invoice Details"
-msgstr "تفاصيل الفاتورة"
-
-msgctxt "Purchase Invoice"
-msgid "Stock Details"
-msgstr "تفاصيل المخزون"
-
-msgctxt "Purchase Invoice"
-msgid "Posting Date"
-msgstr "التاريخ"
-
-msgctxt "Purchase Invoice"
-msgid "Remarks"
-msgstr "ملاحظات"
-
-msgctxt "Purchase Invoice"
-msgid "Supplier"
-msgstr "المورد"
-
-msgctxt "Purchase Invoice"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Purchase Invoice"
-msgid "Is Return (Debit Note)"
-msgstr "هل هو مرتجع (إشعار مدين)"
-
-msgctxt "Purchase Invoice"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Purchase Invoice"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Purchase Invoice"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Purchase Invoice"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Purchase Invoice"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Purchase Invoice"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Purchase Invoice"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Purchase Invoice"
-msgid "Outstanding Amount"
-msgstr "المبلغ المستحق"
-
-msgctxt "Purchase Invoice"
-msgid "Paid Amount"
-msgstr "المبلغ المدفوع"
-
-msgctxt "Purchase Invoice Item"
-msgid "Item"
-msgstr "الصنف"
-
-msgctxt "Purchase Invoice Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Purchase Invoice Item"
-msgid "Accepted Qty"
-msgstr "الكمية"
-
-msgctxt "Purchase Invoice Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Purchase Invoice Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Purchase Invoice Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Payment Entry"
-msgid "More Info"
-msgstr "المزيد من المعلومات"
-
-msgctxt "Payment Entry"
-msgid "Voucher Details"
-msgstr "تفاصيل السند"
-
-msgctxt "Payment Entry"
-msgid "Posting Date"
-msgstr "التاريخ"
-
-msgctxt "Payment Entry"
-msgid "Remarks"
-msgstr "ملاحظات"
-
-msgctxt "Stock Entry"
-msgid "Entry Details"
-msgstr "تفاصيل الحركة"
-
-msgctxt "Stock Entry"
-msgid "Warehouse Addresses"
-msgstr "عناوين المخازن"
-
-msgctxt "Stock Entry"
-msgid "Posting Date"
-msgstr "التاريخ"
-
-msgctxt "Stock Entry"
-msgid "Remarks"
-msgstr "ملاحظات"
-
-msgctxt "Stock Entry"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Stock Entry"
-msgid "Default Source Warehouse"
-msgstr "من مخزن"
-
-msgctxt "Stock Entry"
-msgid "Default Target Warehouse"
-msgstr "إلى مخزن"
-
-msgctxt "Stock Entry Detail"
-msgid "Source Warehouse"
-msgstr "من مخزن"
-
-msgctxt "Stock Entry Detail"
-msgid "Target Warehouse"
-msgstr "إلى مخزن"
-
-msgctxt "Stock Entry Detail"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Stock Entry Detail"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Stock Entry Detail"
-msgid "Qty"
-msgstr "الكمية"
-
-msgctxt "Stock Entry Detail"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Stock Entry Detail"
-msgid "Basic Rate (as per Stock UOM)"
-msgstr "السعر"
-
-msgctxt "Stock Entry Detail"
-msgid "Amount"
-msgstr "المبلغ"
-
-# Journal Entry, in the same layout
-msgctxt "Journal Entry"
-msgid "Entry Details"
-msgstr "تفاصيل القيد"
-
-msgctxt "Journal Entry"
-msgid "Posting Date"
-msgstr "التاريخ"
-
-msgctxt "Journal Entry Account"
-msgid "Account"
-msgstr "الحساب"
-
-msgctxt "Journal Entry Account"
-msgid "Debit"
-msgstr "مدين"
-
-msgctxt "Journal Entry Account"
-msgid "Credit"
-msgstr "دائن"
-
-msgctxt "Journal Entry Account"
-msgid "User Remark"
-msgstr "البيان"
-
-msgctxt "Sales Invoice"
-msgid "Return Details"
-msgstr "تفاصيل المرتجع"
-
-msgctxt "Purchase Invoice"
-msgid "Return Details"
-msgstr "تفاصيل المرتجع"
-
-# the reference calls the sales partner the sales rep
-msgctxt "Sales Invoice"
-msgid "Sales Partner"
-msgstr "مندوب المبيعات"
-
-# the main screens customers work on, worded as the invoices are
-msgctxt "Sales Order"
-msgid "Date"
-msgstr "التاريخ"
-
-msgctxt "Sales Order"
-msgid "Sales Partner"
-msgstr "مندوب المبيعات"
-
-msgctxt "Sales Order"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Sales Order"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Sales Order"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Sales Order"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Sales Order"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Sales Order"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Sales Order"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Sales Order"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Delivery Note"
-msgid "Date"
-msgstr "التاريخ"
-
-msgctxt "Delivery Note"
-msgid "Sales Partner"
-msgstr "مندوب المبيعات"
-
-msgctxt "Delivery Note"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Delivery Note"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Delivery Note"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Delivery Note"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Delivery Note"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Delivery Note"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Delivery Note"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Delivery Note"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Purchase Receipt"
-msgid "Date"
-msgstr "التاريخ"
-
-msgctxt "Purchase Receipt"
-msgid "Supplier"
-msgstr "المورد"
-
-msgctxt "Purchase Receipt"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Purchase Receipt"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Purchase Receipt"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Purchase Receipt"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Purchase Receipt"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Purchase Receipt"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Purchase Receipt"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Purchase Receipt"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Purchase Order"
-msgid "Date"
-msgstr "التاريخ"
-
-msgctxt "Purchase Order"
-msgid "Supplier"
-msgstr "المورد"
-
-msgctxt "Purchase Order"
-msgid "Total Quantity"
-msgstr "إجمالي الكمية"
-
-msgctxt "Purchase Order"
-msgid "Total"
-msgstr "الإجمالي"
-
-msgctxt "Purchase Order"
-msgid "Additional Discount Percentage"
-msgstr "نسبة الخصم الإضافية"
-
-msgctxt "Purchase Order"
-msgid "Additional Discount Amount"
-msgstr "مبلغ الخصم الإضافي"
-
-msgctxt "Purchase Order"
-msgid "Total Taxes and Charges"
-msgstr "مجموع الضرائب والرسوم"
-
-msgctxt "Purchase Order"
-msgid "Grand Total"
-msgstr "المجموع الكلي"
-
-msgctxt "Purchase Order"
-msgid "Rounded Total"
-msgstr "الإجمالي المقرّب"
-
-msgctxt "Purchase Order"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Material Request"
-msgid "Transaction Date"
-msgstr "التاريخ"
-
-msgctxt "Material Request"
-msgid "Scan Barcode"
-msgstr "مسح الباركود"
-
-msgctxt "Sales Order Item"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Sales Order Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Sales Order Item"
-msgid "Delivery Date"
-msgstr "تاريخ التسليم"
-
-msgctxt "Sales Order Item"
-msgid "Quantity"
-msgstr "الكمية"
-
-msgctxt "Sales Order Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Sales Order Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Sales Order Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Delivery Note Item"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Delivery Note Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Delivery Note Item"
-msgid "Quantity"
-msgstr "الكمية"
-
-msgctxt "Delivery Note Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Delivery Note Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Delivery Note Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Delivery Note Item"
-msgid "Warehouse"
-msgstr "المستودع"
-
-msgctxt "Purchase Receipt Item"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Purchase Receipt Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Purchase Receipt Item"
-msgid "Received Quantity"
-msgstr "الكمية المستلمة"
-
-msgctxt "Purchase Receipt Item"
-msgid "Accepted Quantity"
-msgstr "الكمية المقبولة"
-
-msgctxt "Purchase Receipt Item"
-msgid "Rejected Quantity"
-msgstr "الكمية المرفوضة"
-
-msgctxt "Purchase Receipt Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Purchase Receipt Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Purchase Order Item"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Purchase Order Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Purchase Order Item"
-msgid "Required By"
-msgstr "مطلوب بتاريخ"
-
-msgctxt "Purchase Order Item"
-msgid "Quantity"
-msgstr "الكمية"
-
-msgctxt "Purchase Order Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Purchase Order Item"
-msgid "Rate"
-msgstr "السعر"
-
-msgctxt "Purchase Order Item"
-msgid "Amount"
-msgstr "المبلغ"
-
-msgctxt "Material Request Item"
-msgid "Item Code"
-msgstr "الصنف"
-
-msgctxt "Material Request Item"
-msgid "Item Name"
-msgstr "اسم الصنف"
-
-msgctxt "Material Request Item"
-msgid "Required By"
-msgstr "مطلوب بتاريخ"
-
-msgctxt "Material Request Item"
-msgid "Quantity"
-msgstr "الكمية"
-
-msgctxt "Material Request Item"
-msgid "UOM"
-msgstr "وحدة القياس"
-
-msgctxt "Material Request Item"
-msgid "Target Warehouse"
-msgstr "إلى مخزن"
-
-# arranging the menu
-msgctxt "Advanced Workspace"
-msgid "Edit Workspace"
-msgstr "تعديل مساحة العمل"
-
-msgctxt "Advanced Workspace"
-msgid "Drag modules and items into order, hide them, or add new ones."
-msgstr "اسحب الأقسام والعناصر لترتيبها، أو أخفِها، أو أضف جديدًا."
-
-msgctxt "Advanced Workspace"
-msgid "Save"
-msgstr "حفظ"
-
-msgctxt "Advanced Workspace"
-msgid "Cancel"
-msgstr "إلغاء"
-
-msgctxt "Advanced Workspace"
-msgid "Drag to reorder"
-msgstr "اسحب لتغيير الترتيب"
-
-msgctxt "Advanced Workspace"
-msgid "Remove"
-msgstr "إزالة"
-
-msgctxt "Advanced Workspace"
-msgid "Hide"
-msgstr "إخفاء"
-
-msgctxt "Advanced Workspace"
-msgid "Show"
-msgstr "إظهار"
-
-msgctxt "Advanced Workspace"
-msgid "Hidden"
-msgstr "مخفي"
-
-msgctxt "Advanced Workspace"
-msgid "Module Settings"
-msgstr "إعدادات القسم"
-
-msgctxt "Advanced Workspace"
-msgid "Add item"
-msgstr "إضافة عنصر"
-
-msgctxt "Advanced Workspace"
-msgid "Add module"
-msgstr "إضافة قسم"
-
-msgctxt "Advanced Workspace"
-msgid "Type"
-msgstr "النوع"
-
-msgctxt "Advanced Workspace"
-msgid "Link To"
-msgstr "يفتح"
-
-msgctxt "Advanced Workspace"
-msgid "View"
-msgstr "طريقة العرض"
-
-msgctxt "Advanced Workspace"
-msgid "URL"
-msgstr "الرابط"
-
-msgctxt "Advanced Workspace"
-msgid "Label"
-msgstr "الاسم الظاهر"
-
-msgctxt "Advanced Workspace"
-msgid "Left empty, the item takes the name of what it opens."
-msgstr "إذا تركته فارغًا يأخذ العنصر اسم ما يفتحه."
-
-msgctxt "Advanced Workspace"
-msgid "Add"
-msgstr "إضافة"
-
-msgctxt "Advanced Workspace"
-msgid "Name"
-msgstr "الاسم"
-
-msgctxt "Advanced Workspace"
-msgid "Icon"
-msgstr "الأيقونة"
-
-msgctxt "Advanced Workspace"
-msgid "The menu is saved."
-msgstr "تم حفظ القائمة."
-
-msgid "Module {0} no longer exists. Reload the page."
-msgstr "القسم {0} لم يعد موجودًا. أعد تحميل الصفحة."
-
-msgid "A module needs a name."
-msgstr "القسم يحتاج اسمًا."
-
-msgid "Unknown item type: {0}"
-msgstr "نوع عنصر غير معروف: {0}"
-
-msgid "A link item needs its URL."
-msgstr "عنصر الرابط يحتاج رابطه."
 
 msgid "{0} {1} does not exist."
 msgstr "{0} {1} غير موجود."
 
-msgctxt "Advanced Workspace"
-msgid "Edit"
-msgstr "تعديل"
-
-msgctxt "Advanced Workspace"
-msgid "Edit item"
-msgstr "تعديل عنصر"
-
-msgctxt "Advanced Workspace"
-msgid "Edit module"
-msgstr "تعديل قسم"
-
-msgctxt "Advanced Workspace"
-msgid "Done"
-msgstr "تم"
-
-msgctxt "Advanced Workspace"
-msgid "Shown translated in the menu."
-msgstr "يظهر مترجمًا في القائمة."
-
-msgctxt "Advanced Workspace"
-msgid "Automatic"
-msgstr "تلقائي"
-
-msgctxt "Advanced Workspace Item"
-msgid "Icon"
-msgstr "الأيقونة"
-
-msgctxt "Advanced Workspace Item"
-msgid "Left empty, the item shows the icon of what it opens."
-msgstr "إذا تُركت فارغة، يظهر العنصر بأيقونة ما يفتحه."
-
-msgctxt "Advanced Workspace Item"
-msgid "Rights"
-msgstr "الصلاحيات"
-
-msgctxt "Advanced Workspace Item"
-msgid "Edit"
-msgstr "تعديل"
-
-msgctxt "Advanced Workspace Item"
-msgid "Edit and Submit"
-msgstr "تعديل واعتماد"
-
-msgctxt "Advanced Workspace Item"
-msgid "Manager Edits"
-msgstr "المدير يعدّل"
-
-msgctxt "Advanced Workspace Item"
-msgid "What the module's roles may do with this document. Left empty: its User role edits and its Manager does everything. Edit: both edit. Edit and Submit: both edit and submit. Manager Edits: its User role reads, its Manager edits."
-msgstr "ما يستطيعه دورا الوحدة في هذا المستند. فارغ: دور المستخدم يعدّل والمدير له كل الصلاحيات. تعديل: الاثنان يعدّلان. تعديل واعتماد: الاثنان يعدّلان ويعتمدان. المدير يعدّل: دور المستخدم يقرأ فقط والمدير يعدّل وينشئ."
