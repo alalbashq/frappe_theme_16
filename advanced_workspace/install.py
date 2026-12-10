@@ -433,10 +433,9 @@ def seed_app_modules(modules=None):
 	given = []
 	for module in modules if modules is not None else app_modules():
 		key = f"advanced_workspace_app_module:{module['key']}"
-		if frappe.db.get_global(key):
-			continue
-		if frappe.db.exists(access.MODULE_DT, module["key"]):
+		if frappe.db.get_global(key) or frappe.db.exists(access.MODULE_DT, module["key"]):
 			frappe.db.set_global(key, 1)
+			add_new_items(module)
 			continue
 		savepoint = f"aw_app_module_{hashlib.sha1(module['key'].encode()).hexdigest()[:12]}"
 		frappe.db.savepoint(savepoint)
@@ -457,6 +456,55 @@ def seed_app_modules(modules=None):
 		given.append(name)
 	frappe.db.commit()
 	return given
+
+
+def _item_id(item) -> str:
+	return f"{item['t']}:{item['n']}"
+
+
+def add_new_items(module):
+	"""Items an app added to its module after the site got it: each goes in once, when its Report, Page or DocType
+	is on the site. An item given once is never brought back after the site removed it from the menu."""
+	if not frappe.db.exists(access.MODULE_DT, module["key"]) or module.get("link"):
+		return
+	given_key = f"advanced_workspace_app_module_items:{module['key']}"
+	given = set(json.loads(frappe.db.get_global(given_key) or "[]"))
+	doc = frappe.get_doc(access.MODULE_DT, module["key"])
+	present = {(row.target or row.url) for row in doc.items}
+	if not given:
+		# first run on this site: what the module already shows counts as given
+		given = {_item_id(i) for i in module.get("items", []) if i["n"] in present}
+	added = False
+	for item in module.get("items", []):
+		if _item_id(item) in given or not on_site(item):
+			continue
+		given.add(_item_id(item))
+		if item["n"] in present:
+			continue
+		doc.append(
+			"items",
+			{
+				"label": item["l"],
+				"item_type": ITEM_TYPES[item["t"]],
+				"target": None if item["t"] == "url" else item["n"],
+				"url": item["n"] if item["t"] == "url" else None,
+				"doc_view": "Tree" if item["t"] == "tree" else None,
+				"rights": item.get("r") if item["t"] in ("dt", "tree") else None,
+				"enabled": 1,
+			},
+		)
+		added = True
+	if added:
+		savepoint = f"aw_items_{hashlib.sha1(module['key'].encode()).hexdigest()[:12]}"
+		frappe.db.savepoint(savepoint)
+		try:
+			doc.save(ignore_permissions=True)
+			access.apply_module(doc.name)
+		except Exception:
+			frappe.db.rollback(save_point=savepoint)
+			frappe.log_error(title=f"Advanced Workspace: new items of {module['key']} not added")
+			return
+	frappe.db.set_global(given_key, json.dumps(sorted(given)))
 
 
 # What waits on the module home (unpaid invoices by due date) is a few hundred rows out
