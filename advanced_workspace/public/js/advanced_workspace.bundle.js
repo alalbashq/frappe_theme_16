@@ -2,6 +2,7 @@
 // the workspace role and a module to see. Everyone else keeps Frappe's own Desk.
 import { mount } from "./advanced_workspace/shell";
 import { applyBrand } from "./advanced_workspace/brand";
+import { setupFormPrint } from "./advanced_workspace/form_print";
 
 const on = () => Boolean(frappe.boot && frappe.boot.advanced_workspace);
 
@@ -15,6 +16,10 @@ applyBrand();
 	}
 })();
 
+// Every Desk user: a Print button next to "..." on narrow screens
+setupFormPrint();
+
 $(document).on("app_ready", () => {
+	setupFormPrint();
 	if (on()) mount();
 });
