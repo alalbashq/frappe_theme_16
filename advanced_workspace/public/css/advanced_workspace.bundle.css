@@ -11,3 +11,18 @@
 	left: auto;
 	right: 0;
 }
+
+/* The form's header buttons (Cancel, Submit, Save...) on a phone.
+ *
+ * Frappe lets a button's label wrap, so a word that does not fit breaks into two lines and the
+ * button grows taller than the icon buttons beside it ("الغا" over "ء"). One line always: the
+ * title beside them is the part that shortens, with its ellipsis. */
+.page-head .page-actions .btn {
+	white-space: nowrap;
+}
+
+/* The narrow-screen Print button (js/advanced_workspace/form_print.js) keeps the same gap from
+ * the "..." button as Frappe's other header buttons. */
+.page-head .page-actions .aw-print-btn {
+	margin-inline-end: var(--margin-sm, 8px);
+}
